@@ -78,9 +78,9 @@ export const About: React.FC = () => {
             <Box sx={{ position: "relative", zIndex: 1, p: { xs: 3, sm: 5 } }}>
                 <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
                     <Box aria-hidden="true" sx={{ display: "flex", color: "primary.main" }}>
-                        <User size={28} />
+                        <Box component={User} size={28} sx={{ width: { xs: 22, sm: 28 }, height: "auto" }} />
                     </Box>
-                    <Typography variant="h2" component="h2">
+                    <Typography variant="h2" component="h2" sx={{ fontSize: { xs: 24, sm: 32 } }}>
                         About
                     </Typography>
                 </Stack>
