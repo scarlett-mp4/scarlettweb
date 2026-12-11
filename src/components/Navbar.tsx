@@ -8,25 +8,13 @@ import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import Toolbar from "@mui/material/Toolbar";
-import { Email, Folder, Home, LogoGithub, LogoLinkedin } from "@carbon/icons-react";
+import { Email, Folder, Home } from "@carbon/icons-react";
+import { EMAIL, socials } from "../data/socials";
 import { Glass } from "./Glass";
 
 const links = [
     { href: "/", label: "Home", icon: <Home size={20} /> },
     { href: "/projects", label: "Projects", icon: <Folder size={20} /> },
-];
-
-const socials = [
-    {
-        href: "https://github.com/Skarless",
-        label: "GitHub",
-        icon: <LogoGithub size={20} />,
-    },
-    {
-        href: "https://www.linkedin.com/in/scarlett-kadan-705aa8294/",
-        label: "LinkedIn",
-        icon: <LogoLinkedin size={20} />,
-    },
 ];
 
 // Underline under the current page's link.
@@ -126,7 +114,7 @@ export const Navbar: React.FC = () => {
                         );
                     })}
                     <Button
-                        href="mailto:contact@kadan.live"
+                        href={`mailto:${EMAIL}`}
                         aria-label="Contact"
                         startIcon={<Email size={20} />}
                         sx={underline(false)}

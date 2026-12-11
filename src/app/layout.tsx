@@ -4,6 +4,7 @@ import Box from "@mui/material/Box";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
+import { Footer } from "../components/Footer";
 import { GridPattern } from "../components/GridPattern";
 import { Navbar } from "../components/Navbar";
 import { PageFade } from "../components/PageFade";
@@ -51,7 +52,7 @@ export default function RootLayout({
                                 gap: 4,
                                 px: 2,
                                 pt: 3,
-                                pb: 8,
+                                pb: 3,
                             }}
                         >
                             <Navbar />
@@ -64,10 +65,12 @@ export default function RootLayout({
                                     alignItems: "center",
                                     // Breathing room between the navbar and page content.
                                     pt: { xs: 4, md: 8 },
+                                    pb: { xs: 4, md: 8 },
                                 }}
                             >
                                 {children}
                             </Box>
+                            <Footer />
                         </Box>
                         </PageFade>
                     </ThemeProvider>
