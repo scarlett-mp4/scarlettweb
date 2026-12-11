@@ -20,12 +20,12 @@ const socials = [
     {
         href: "https://github.com/Skarless",
         label: "GitHub",
-        icon: <LogoGithub size={18} />,
+        icon: <LogoGithub size={20} />,
     },
     {
         href: "https://www.linkedin.com/in/scarlett-kadan-705aa8294/",
         label: "LinkedIn",
-        icon: <LogoLinkedin size={18} />,
+        icon: <LogoLinkedin size={20} />,
     },
 ];
 
@@ -68,7 +68,19 @@ export const Navbar: React.FC = () => {
             elevation={0}
             sx={{ width: "100%", maxWidth: 1000, zIndex: 10 }}
         >
-            <Toolbar sx={{ minHeight: 70, gap: 1, position: "relative", zIndex: 1 }}>
+            <Toolbar
+                sx={{
+                    // Logo | links | socials. Equal outer columns keep the links centered.
+                    display: "grid",
+                    gridTemplateColumns: { xs: "auto 1fr", sm: "1fr auto 1fr" },
+                    alignItems: "center",
+                    minHeight: { xs: 76, sm: 84 },
+                    px: { xs: 2.5, sm: 4 },
+                    py: 1,
+                    position: "relative",
+                    zIndex: 1,
+                }}
+            >
                 <Avatar
                     component={NextLink}
                     href="/"
@@ -77,7 +89,7 @@ export const Navbar: React.FC = () => {
                     sx={{
                         width: 44,
                         height: 44,
-                        mr: 1,
+                        justifySelf: "start",
                         bgcolor: "primary.main",
                         color: "text.primary",
                         textDecoration: "none",
@@ -92,7 +104,7 @@ export const Navbar: React.FC = () => {
                 <Stack
                     direction="row"
                     spacing={{ xs: 1, sm: 0.5 }}
-                    sx={{ flexGrow: 1, justifyContent: { xs: "flex-end", sm: "flex-start" } }}
+                    sx={{ justifySelf: { xs: "end", sm: "center" } }}
                 >
                     {links.map(({ href, label: text, icon }) => {
                         const active =
@@ -125,7 +137,11 @@ export const Navbar: React.FC = () => {
                     </Button>
                 </Stack>
 
-                <Stack direction="row" spacing={1} sx={{ display: { xs: "none", md: "flex" } }}>
+                <Stack
+                    direction="row"
+                    spacing={0.5}
+                    sx={{ display: { xs: "none", sm: "flex" }, justifySelf: "end" }}
+                >
                     {socials.map(({ href, label: text, icon }) => (
                         <IconButton
                             key={href}
@@ -133,8 +149,12 @@ export const Navbar: React.FC = () => {
                             target="_blank"
                             rel="noreferrer"
                             aria-label={text}
-                            color="inherit"
-                            sx={{ outline: "2px solid", outlineColor: "text.primary" }}
+                            sx={{
+                                p: 1.25,
+                                color: "text.secondary",
+                                transition: "color 0.2s ease-in-out",
+                                "&:hover": { color: "text.primary", bgcolor: "transparent" },
+                            }}
                         >
                             {icon}
                         </IconButton>
