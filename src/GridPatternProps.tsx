@@ -1,6 +1,5 @@
 "use client";
 
-import { Box } from "@mui/material";
 import * as React from "react";
 
 type GridPatternProps = {
@@ -220,9 +219,9 @@ export const GridPattern: React.FC<GridPatternProps> = ({
   const uid = React.useId();
 
   return (
-    <Box
+    <div
       ref={ref}
-      sx={{
+      style={{
         width: "100%",
         height: "100%",
         display: "flex",
@@ -231,8 +230,8 @@ export const GridPattern: React.FC<GridPatternProps> = ({
         overflow: "visible",
       }}
     >
-      <Box
-        sx={{
+      <div
+        style={{
           overflow: "visible",
           width: grid.boxwidth,
           height: grid.boxheight,
@@ -373,7 +372,7 @@ export const GridPattern: React.FC<GridPatternProps> = ({
             </g>
           </g>
         </svg>
-      </Box>
-    </Box>
+      </div>
+    </div>
   );
 };

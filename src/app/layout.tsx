@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
-import { ThemeProvider } from "@mui/material/styles";
-import { theme } from "../theme";
 import "./globals.css";
 
 const inter = Inter({
@@ -20,11 +17,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
     return (
         <html lang="en" className={inter.variable}>
-            <body>
-                <AppRouterCacheProvider>
-                    <ThemeProvider theme={theme}>{children}</ThemeProvider>
-                </AppRouterCacheProvider>
-            </body>
+            <body>{children}</body>
         </html>
     );
 }
