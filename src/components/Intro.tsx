@@ -32,8 +32,8 @@ const twinkleB = keyframes`
 
 const sparkles = [
     // Left pair sits low, right pair sits high, like the original design.
-    { bottom: "6%", left: "12%", size: 36, anim: twinkleA },
-    { bottom: "22%", left: "3%", size: 24, anim: twinkleB, invert: true },
+    { bottom: "10%", left: "18%", size: 36, anim: twinkleA },
+    { bottom: "24%", left: "8%", size: 24, anim: twinkleB, invert: true },
     { top: "6%", right: "12%", size: 36, anim: twinkleA },
     { top: "22%", right: "3%", size: 24, anim: twinkleB, invert: true },
 ];
