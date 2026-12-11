@@ -23,7 +23,7 @@ export default function ProjectsPage() {
                     }}
                 >
                     {projects.map((project, i) => (
-                        <ProjectCard key={project.href} project={project} index={i} />
+                        <ProjectCard key={project.title} project={project} index={i} />
                     ))}
                 </Box>
             </Stack>

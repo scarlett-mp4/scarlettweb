@@ -1,18 +1,39 @@
 /** Languages with an icon in ProjectCard. */
-export type Language = "React" | "Java" | "MIPS Assembly";
+export type Language = "React" | "Java" | "MIPS Assembly" | "C";
 
 export type Project = {
     title: string;
     description: string;
     /** Display date, e.g. "February 2024". */
     date: string;
-    language: Language;
+    /** Omitted for confidential projects. */
+    language?: Language;
     /** Three accent colors for the card's top bar and glow. */
     colors: [string, string, string];
-    href: string;
+    /** Omitted for projects that can't be linked yet; the card isn't clickable. */
+    href?: string;
+    /** Unreleased work: shows a "Confidential" tag instead of a language. */
+    confidential?: boolean;
 };
 
 export const projects: Project[] = [
+    {
+        title: "Unannounced Belden Project 🔒",
+        description:
+            "A new project I started with Belden's Solution Development team. It hasn't been released yet, so I can't share the details just yet. Stay tuned!",
+        date: "May 2026 – Present",
+        confidential: true,
+        colors: ["#004990", "#6a3fd1", "#00a3e0"],
+    },
+    {
+        title: "Alpha Compiler ⚙️",
+        description:
+            "A working compiler for the \"alpha\" programming language, built for CSE 443: Compilers at the University at Buffalo. It takes alpha code and converts it into valid x86 assembly, which can then be assembled using gcc.",
+        date: "January – May 2025",
+        language: "C",
+        colors: ["#1e3a8a", "#5b21b6", "#0ea5e9"],
+        href: "https://git.deck.sh/scarlett/compiler-the-translators",
+    },
     {
         title: "kadan.live 💻",
         description:
@@ -57,14 +78,5 @@ export const projects: Project[] = [
         language: "Java",
         colors: ["#4a4a4a", "#690909", "#bd5c17"],
         href: "https://github.com/Skarless/inventory-manager",
-    },
-    {
-        title: "Manhunt: Minecraft Plugin 🎮",
-        description:
-            "A Minecraft plugin that adds a manhunt gamemode to the game. This was built for fun with friends and is open source!",
-        date: "May 2021",
-        language: "Java",
-        colors: ["#2aed11", "#55b578", "#d0ed11"],
-        href: "https://www.spigotmc.org/resources/manhunt-hunter-vs-speedrunner.91938/",
     },
 ];
