@@ -152,8 +152,12 @@ export const Intro: React.FC = () => {
                             px: em(20),
                             py: em(8),
                             borderRadius: em(16),
-                            backgroundImage: "linear-gradient(-45deg, #474747, rgb(107 107 107))",
-                            boxShadow: `${em(10)} ${em(10)} ${em(5)} 0 rgb(0 0 0 / 25%)`,
+                            // Purple glass, matching the navbar and chips.
+                            backgroundImage:
+                                "linear-gradient(135deg, rgba(167, 122, 205, 0.38), rgba(105, 112, 205, 0.22))",
+                            border: "1px solid rgba(190, 140, 255, 0.35)",
+                            backdropFilter: "blur(6px) saturate(140%)",
+                            boxShadow: `0 ${em(10)} ${em(28)} rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12)`,
                         }}
                     >
                         {/* All words share one grid cell: the card sizes to the longest one and

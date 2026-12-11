@@ -43,7 +43,7 @@ export const About: React.FC = () => {
             elevation={0}
             sx={{
                 width: "100%",
-                maxWidth: 720,
+                maxWidth: 820,
                 opacity: 0,
                 animation: `${riseIn} 0.5s ${PAGE_DELAY_S + 0.2}s ease-out both`,
             }}
