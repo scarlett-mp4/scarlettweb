@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 import Box from "@mui/material/Box";
 
-const SIZE_PX = 1100;
+const SIZE_PX = 1600;
 /** How quickly the glow catches up to the cursor each frame (0–1). Lower is softer. */
-const EASE = 0.25;
+const EASE = 0.5;
 
 /**
  * Soft purple light that drifts after the mouse behind the page content.
