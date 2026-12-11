@@ -1,13 +1,12 @@
 "use client";
 
 import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
 import Divider from "@mui/material/Divider";
-import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
-import ListItemText from "@mui/material/ListItemText";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { PAGE_DELAY_S, riseIn } from "../animations";
+import { Glass } from "./Glass";
 
 const BIRTHDAY = new Date("2004-05-17");
 
@@ -44,74 +43,80 @@ function ageInWords(birthday: Date, today = new Date()): string {
     return `${words}-year-old`;
 }
 
+// Emphasis inside body text. `variant="inherit"` keeps the same font size,
+// line height and family as the surrounding paragraph; only the weight changes.
 const Bold: React.FC<React.PropsWithChildren> = ({ children }) => (
-    <Typography component="strong" sx={{ fontWeight: 700, color: "text.primary" }}>
+    <Typography
+        component="strong"
+        variant="inherit"
+        sx={{ fontWeight: 700, color: "text.primary" }}
+    >
         {children}
     </Typography>
 );
 
+const body = {
+    fontSize: { xs: 16, sm: 18 },
+    lineHeight: 1.75,
+    color: "rgba(251, 239, 244, 0.88)",
+};
+
 export const About: React.FC = () => {
     return (
-        <Box
+        <Glass
             component="section"
+            elevation={0}
             sx={{
                 width: "100%",
-                maxWidth: 640,
+                maxWidth: 720,
                 opacity: 0,
                 animation: `${riseIn} 0.5s ${PAGE_DELAY_S + 0.2}s ease-out both`,
             }}
         >
-            <Divider sx={{ borderBottomWidth: 4, borderRadius: 50 }} />
-            <Stack direction="row" sx={{ mt: 5, mb: 2.5 }}>
-                <Typography
-                    aria-hidden="true"
-                    sx={{
-                        width: 70,
-                        flexShrink: 0,
-                        textAlign: "center",
-                        fontSize: 32,
-                        display: { xs: "none", sm: "block" },
-                    }}
-                >
-                    ✏
-                </Typography>
-                <Box sx={{ flex: 1, minWidth: 0 }}>
-                    <Typography variant="h2" sx={{ mt: 0.5, mb: 1.25, fontSize: { xs: 24, sm: 32 } }}>
+            {/* Keep content above the glass highlight overlays. */}
+            <Box sx={{ position: "relative", zIndex: 1, p: { xs: 3, sm: 5 } }}>
+                <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+                    <Typography aria-hidden="true" component="span" sx={{ fontSize: 28 }}>
+                        ✏
+                    </Typography>
+                    <Typography variant="h2" component="h2">
                         About
                     </Typography>
-                    <Typography
-                        color="text.secondary"
-                        sx={{ fontSize: { xs: 16, sm: 20 }, mb: 2 }}
-                    >
-                        Hello, my name is <Bold>Scarlett</Bold>. I&apos;m a{" "}
-                        {/* Depends on the current date, so the client value wins over the prerendered one. */}
-                        <span suppressHydrationWarning>{ageInWords(BIRTHDAY)}</span>{" "}
-                        developer from <Bold>New York State</Bold>. I&apos;m currently in
-                        my fourth year of college, working towards earning a
-                        Bachelor&apos;s Degree in <Bold>Computer Science</Bold>.
-                    </Typography>
-                    <Typography sx={{ fontSize: { xs: 16, sm: 20 }, fontWeight: 700 }}>
-                        Here are some of the languages and technologies I&apos;ve worked
-                        with:
-                    </Typography>
-                    <List dense disablePadding sx={{ mt: 1, ml: 1.5 }}>
-                        {skills.map((skill) => (
-                            <ListItem key={skill} disableGutters disablePadding>
-                                <ListItemText
-                                    primary={`• ${skill}`}
-                                    slotProps={{
-                                        primary: {
-                                            variant: "gradient",
-                                            sx: { fontSize: { xs: 16, sm: 20 }, fontWeight: 700 },
-                                        },
-                                    }}
-                                />
-                            </ListItem>
-                        ))}
-                    </List>
-                </Box>
-            </Stack>
-            <Divider sx={{ borderBottomWidth: 4, borderRadius: 50 }} />
-        </Box>
+                </Stack>
+
+                <Divider sx={{ my: 2.5, borderBottomWidth: 2, borderRadius: 50 }} />
+
+                <Typography sx={body}>
+                    Hello, my name is <Bold>Scarlett</Bold>. I&apos;m a{" "}
+                    {/* Depends on the current date, so the client value wins over the prerendered one. */}
+                    <span suppressHydrationWarning>{ageInWords(BIRTHDAY)}</span>{" "}
+                    developer from <Bold>New York State</Bold>. I&apos;m currently in my
+                    fourth year of college, working towards earning a Bachelor&apos;s
+                    Degree in <Bold>Computer Science</Bold>.
+                </Typography>
+
+                <Typography sx={{ ...body, mt: 3, fontWeight: 600, color: "text.primary" }}>
+                    Here are some of the languages and technologies I&apos;ve worked
+                    with:
+                </Typography>
+
+                <Stack
+                    direction="row"
+                    useFlexGap
+                    spacing={1.25}
+                    sx={{ mt: 2, flexWrap: "wrap" }}
+                >
+                    {skills.map((skill) => (
+                        <Chip
+                            key={skill}
+                            label={skill}
+                            variant="outlined"
+                            color="primary"
+                            sx={{ fontWeight: 600, fontSize: 15, height: 34 }}
+                        />
+                    ))}
+                </Stack>
+            </Box>
+        </Glass>
     );
 };

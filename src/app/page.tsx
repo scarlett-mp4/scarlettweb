@@ -5,12 +5,8 @@ import { Intro } from "../components/Intro";
 
 export default function HomePage() {
     return (
-        <Container maxWidth="xl">
-            <Stack
-                direction={{ xs: "column", xl: "row" }}
-                spacing={4}
-                sx={{ alignItems: "center", justifyContent: "space-between" }}
-            >
+        <Container maxWidth="md">
+            <Stack spacing={{ xs: 5, md: 8 }} sx={{ alignItems: "center" }}>
                 <Intro />
                 <About />
             </Stack>

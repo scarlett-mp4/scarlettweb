@@ -21,4 +21,4 @@ export const fadeIn = keyframes`
 export const PAGE_FADE_S = 0.6;
 
 /** Component animations start after the page fade has mostly finished, so they aren't missed. */
-export const PAGE_DELAY_S = 0.5;
+export const PAGE_DELAY_S = 0.3;

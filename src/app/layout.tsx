@@ -62,6 +62,8 @@ export default function RootLayout({
                                     display: "flex",
                                     flexDirection: "column",
                                     alignItems: "center",
+                                    // Breathing room between the navbar and page content.
+                                    pt: { xs: 4, md: 8 },
                                 }}
                             >
                                 {children}
