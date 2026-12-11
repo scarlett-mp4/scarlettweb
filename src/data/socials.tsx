@@ -4,7 +4,7 @@ export const EMAIL = "contact@kadan.live";
 
 export const socials = [
     {
-        href: "https://github.com/Skarless",
+        href: "https://github.com/scarlett-mp4",
         label: "GitHub",
         icon: <LogoGithub size={20} />,
     },
