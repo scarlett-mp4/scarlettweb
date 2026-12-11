@@ -38,7 +38,7 @@ const sparkles = [
     { top: "22%", right: "3%", size: 24, anim: twinkleB, invert: true },
 ];
 
-const generic = { fontSize: { xs: 18, sm: 24, md: 42 }, color: "white" };
+const generic = { fontSize: { xs: 24, sm: 32, md: 42 }, color: "white" };
 
 const line = (delay: number, ml: object | number, alignItems = "baseline") => ({
     alignItems,
@@ -60,7 +60,7 @@ export const Intro: React.FC = () => {
     }, []);
 
     return (
-        <Box component="section" sx={{ position: "relative", display: "flex", p: 3 }}>
+        <Box component="section" sx={{ position: "relative", display: "flex", p: { xs: 0, sm: 3 } }}>
             {sparkles.map(({ size, anim, invert, ...pos }, i) => (
                 <Box
                     key={i}
@@ -71,7 +71,7 @@ export const Intro: React.FC = () => {
                     sx={{
                         ...pos,
                         position: "absolute",
-                        width: { xs: size / 1.8, sm: size },
+                        width: { xs: size / 1.3, sm: size },
                         pointerEvents: "none",
                         filter: invert ? "invert(1) brightness(2)" : undefined,
                         animation: `${anim} 10s ease-in-out infinite`,
@@ -94,7 +94,7 @@ export const Intro: React.FC = () => {
                     component="span"
                     direction="row"
                     spacing={1.25}
-                    sx={line(0.2, { xs: 5, sm: 10, md: "150px" })}
+                    sx={line(0.2, { xs: 3, sm: 10, md: "150px" })}
                 >
                     <Typography component="span" sx={generic}>
                         is
@@ -102,7 +102,7 @@ export const Intro: React.FC = () => {
                     <Typography
                         component="span"
                         variant="gradient"
-                        sx={{ fontSize: { xs: 30, sm: 36, md: 56 }, fontWeight: 700 }}
+                        sx={{ fontSize: { xs: 34, sm: 46, md: 56 }, fontWeight: 700 }}
                     >
                         Scarlett Kadan
                     </Typography>
@@ -112,7 +112,7 @@ export const Intro: React.FC = () => {
                     component="span"
                     direction="row"
                     spacing={1.25}
-                    sx={line(0.4, { xs: 10, sm: 20, md: "300px" }, "center")}
+                    sx={line(0.4, { xs: 6, sm: 20, md: "300px" }, "center")}
                 >
                     <Typography component="span" sx={generic}>
                         I&apos;m a
@@ -122,10 +122,10 @@ export const Intro: React.FC = () => {
                         sx={{
                             display: "grid",
                             placeItems: "center",
-                            minWidth: { xs: 110, sm: 150, md: 200 },
-                            px: 2.5,
-                            py: 1,
-                            borderRadius: { xs: 2, md: 4 },
+                            minWidth: { xs: 170, sm: 190, md: 200 },
+                            px: { xs: 3, md: 2.5 },
+                            py: { xs: 1.25, md: 1 },
+                            borderRadius: { xs: 3, md: 4 },
                             backgroundImage: "linear-gradient(-45deg, #474747, rgb(107 107 107))",
                             boxShadow: "10px 10px 5px 0 rgb(0 0 0 / 25%)",
                         }}
@@ -145,8 +145,8 @@ export const Intro: React.FC = () => {
                                         position: "relative",
                                         textAlign: "center",
                                         color: "white",
-                                        fontSize: { xs: 14, sm: 18, md: 24 },
-                                        letterSpacing: { xs: 1, sm: 2, md: 3 },
+                                        fontSize: { xs: 20, sm: 22, md: 24 },
+                                        letterSpacing: { xs: 2, sm: 2, md: 3 },
                                         opacity: active ? 1 : 0,
                                         transform: active ? "translateY(0)" : "translateY(10px)",
                                         filter: active ? "blur(0)" : "blur(4px)",
