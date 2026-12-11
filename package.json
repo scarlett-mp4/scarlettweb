@@ -7,7 +7,6 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint .",
-    "start": "next start"
   },
   "dependencies": {
     "@carbon/icons-react": "^11.93.0",
