@@ -34,8 +34,9 @@ const underline = (active: boolean) => ({
     position: "relative",
     borderRadius: 1,
     // Icon-only on narrow screens: no label gap, so the icon (and underline) stay centered.
-    minWidth: { xs: 0, sm: 64 },
-    px: { xs: 1.5, sm: 1 },
+    minWidth: { xs: 48, sm: 64 },
+    minHeight: { xs: 48, sm: 0 },
+    px: { xs: 2, sm: 1 },
     "& .MuiButton-startIcon": {
         mr: { xs: 0, sm: 1 },
         ml: { xs: 0, sm: -0.5 },
@@ -43,8 +44,8 @@ const underline = (active: boolean) => ({
     "&::after": {
         content: '""',
         position: "absolute",
-        left: 8,
-        right: 8,
+        left: { xs: 12, sm: 8 },
+        right: { xs: 12, sm: 8 },
         bottom: 0,
         height: 3,
         borderRadius: 100,
@@ -90,7 +91,7 @@ export const Navbar: React.FC = () => {
 
                 <Stack
                     direction="row"
-                    spacing={0.5}
+                    spacing={{ xs: 1, sm: 0.5 }}
                     sx={{ flexGrow: 1, justifyContent: { xs: "flex-end", sm: "flex-start" } }}
                 >
                     {links.map(({ href, label: text, icon }) => {
