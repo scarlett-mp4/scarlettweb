@@ -11,6 +11,17 @@ import sparkle from "../assets/svgs/sparkle.svg";
 const titles = ["student🎓", "developer💻", "leader💡", "creator🎨"];
 const ROTATE_MS = 5000;
 
+/*
+ * The intro is designed at its desktop size and scales as one piece.
+ * Everything inside is sized in `em` relative to one base font size (BASE_PX
+ * on desktop). That base shrinks with the container width, so the staircase
+ * spacing, card and text keep the same proportions on every screen.
+ */
+const BASE_PX = 42;
+const DESIGN_WIDTH_PX = 720;
+/** Convert a desktop pixel value into em relative to the base size. */
+const em = (px: number) => `${px / BASE_PX}em`;
+
 const glitchClip = keyframes`
     0% { clip-path: inset(10% 0 60% 0); }
     10% { clip-path: inset(0 0 100% 0); }
@@ -38,12 +49,13 @@ const sparkles = [
     { top: "22%", right: "3%", size: 24, anim: twinkleB, invert: true },
 ];
 
-const generic = { fontSize: { xs: 24, sm: 32, md: 42 }, color: "white" };
+const generic = { fontSize: "1em", color: "white" };
 
-const line = (delay: number, ml: object | number, alignItems = "baseline") => ({
+const line = (delay: number, ml: number, alignItems = "baseline") => ({
     alignItems,
-    ml,
-    my: 0.6,
+    ml: em(ml),
+    my: em(5),
+    gap: em(10),
     opacity: 0,
     animation: `${riseIn} 0.5s ${PAGE_DELAY_S + delay}s ease-out both`,
 });
@@ -60,7 +72,16 @@ export const Intro: React.FC = () => {
     }, []);
 
     return (
-        <Box component="section" sx={{ position: "relative", display: "flex", p: { xs: 0, sm: 3 } }}>
+        <Box
+            component="section"
+            sx={{
+                position: "relative",
+                width: "100%",
+                maxWidth: DESIGN_WIDTH_PX,
+                // Makes `cqw` units below resolve against this box's width.
+                containerType: "inline-size",
+            }}
+        >
             {sparkles.map(({ size, anim, invert, ...pos }, i) => (
                 <Box
                     key={i}
@@ -71,7 +92,7 @@ export const Intro: React.FC = () => {
                     sx={{
                         ...pos,
                         position: "absolute",
-                        width: { xs: size / 1.3, sm: size },
+                        width: `min(${size}px, ${(size / DESIGN_WIDTH_PX) * 100}cqw)`,
                         pointerEvents: "none",
                         filter: invert ? "invert(1) brightness(2)" : undefined,
                         animation: `${anim} 10s ease-in-out infinite`,
@@ -82,38 +103,36 @@ export const Intro: React.FC = () => {
             <Typography
                 component="h1"
                 variant="inherit"
-                sx={{ filter: "drop-shadow(0 0 10px rgb(0 0 0 / 26%))" }}
+                sx={{
+                    // Base size: desktop size, shrinking with the container.
+                    fontSize: `min(${BASE_PX}px, ${(BASE_PX / DESIGN_WIDTH_PX) * 100}cqw)`,
+                    fontWeight: 500,
+                    lineHeight: 1.25,
+                    m: 0,
+                    p: `min(24px, ${(24 / DESIGN_WIDTH_PX) * 100}cqw)`,
+                    filter: "drop-shadow(0 0 10px rgb(0 0 0 / 26%))",
+                }}
             >
-                <Stack component="span" direction="row" spacing={1.25} sx={line(0, 0)}>
+                <Stack component="span" direction="row" sx={line(0, 0)}>
                     <Typography component="span" sx={generic}>
                         👋 Hello, my name
                     </Typography>
                 </Stack>
 
-                <Stack
-                    component="span"
-                    direction="row"
-                    spacing={1.25}
-                    sx={line(0.2, { xs: 3, sm: 10, md: "150px" })}
-                >
+                <Stack component="span" direction="row" sx={line(0.2, 150)}>
                     <Typography component="span" sx={generic}>
                         is
                     </Typography>
                     <Typography
                         component="span"
                         variant="gradient"
-                        sx={{ fontSize: { xs: 34, sm: 46, md: 56 }, fontWeight: 700 }}
+                        sx={{ fontSize: em(56), fontWeight: 700, lineHeight: "inherit" }}
                     >
                         Scarlett Kadan
                     </Typography>
                 </Stack>
 
-                <Stack
-                    component="span"
-                    direction="row"
-                    spacing={1.25}
-                    sx={line(0.4, { xs: 6, sm: 20, md: "300px" }, "center")}
-                >
+                <Stack component="span" direction="row" sx={line(0.4, 300, "center")}>
                     <Typography component="span" sx={generic}>
                         I&apos;m a
                     </Typography>
@@ -122,12 +141,12 @@ export const Intro: React.FC = () => {
                         sx={{
                             display: "grid",
                             placeItems: "center",
-                            minWidth: { xs: 170, sm: 190, md: 200 },
-                            px: { xs: 3, md: 2.5 },
-                            py: { xs: 1.25, md: 1 },
-                            borderRadius: { xs: 3, md: 4 },
+                            minWidth: em(200),
+                            px: em(20),
+                            py: em(8),
+                            borderRadius: em(16),
                             backgroundImage: "linear-gradient(-45deg, #474747, rgb(107 107 107))",
-                            boxShadow: "10px 10px 5px 0 rgb(0 0 0 / 25%)",
+                            boxShadow: `${em(10)} ${em(10)} ${em(5)} 0 rgb(0 0 0 / 25%)`,
                         }}
                     >
                         {/* All words share one grid cell: the card sizes to the longest one and
@@ -145,11 +164,12 @@ export const Intro: React.FC = () => {
                                         position: "relative",
                                         textAlign: "center",
                                         color: "white",
-                                        fontSize: { xs: 20, sm: 22, md: 24 },
-                                        letterSpacing: { xs: 2, sm: 2, md: 3 },
+                                        fontSize: em(24),
+                                        lineHeight: 1.4,
+                                        letterSpacing: "0.125em",
                                         opacity: active ? 1 : 0,
-                                        transform: active ? "translateY(0)" : "translateY(10px)",
-                                        filter: active ? "blur(0)" : "blur(4px)",
+                                        transform: active ? "translateY(0)" : "translateY(0.4em)",
+                                        filter: active ? "blur(0)" : "blur(0.15em)",
                                         transition:
                                             "opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease",
                                         // Two offset colored copies of the text give the glitch effect.
@@ -162,10 +182,10 @@ export const Intro: React.FC = () => {
                                             opacity: 0.7,
                                             animation: `${glitchClip} 2.5s step-end infinite`,
                                         },
-                                        "&::before": { color: "#e0287d", transform: "translate(3px, 1px)" },
+                                        "&::before": { color: "#e0287d", transform: "translate(0.125em, 0.04em)" },
                                         "&::after": {
                                             color: "#1bc7fb",
-                                            transform: "translate(-3px, -1px)",
+                                            transform: "translate(-0.125em, -0.04em)",
                                             animationDuration: "3.1s",
                                         },
                                     }}
