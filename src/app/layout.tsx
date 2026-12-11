@@ -6,6 +6,7 @@ import { ThemeProvider } from "@mui/material/styles";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { Footer } from "../components/Footer";
 import { GridPattern } from "../components/GridPattern";
+import { MouseGlow } from "../components/MouseGlow";
 import { Navbar } from "../components/Navbar";
 import { PageFade } from "../components/PageFade";
 import { theme } from "../theme";
@@ -30,6 +31,7 @@ export default function RootLayout({
                     <ThemeProvider theme={theme}>
                         <CssBaseline />
                         <PageFade>
+                        <MouseGlow />
                         <Box
                             aria-hidden="true"
                             sx={{
