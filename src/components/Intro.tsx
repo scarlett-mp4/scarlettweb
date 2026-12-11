@@ -58,8 +58,6 @@ export const Intro: React.FC = () => {
         return () => clearInterval(id);
     }, []);
 
-    const title = titles[index];
-
     return (
         <Box component="section" sx={{ position: "relative", display: "flex", p: 3 }}>
             {sparkles.map(({ size, anim, invert, ...pos }, i) => (
@@ -121,9 +119,8 @@ export const Intro: React.FC = () => {
                     <Box
                         component="span"
                         sx={{
-                            display: "flex",
-                            justifyContent: "center",
-                            alignItems: "center",
+                            display: "grid",
+                            placeItems: "center",
                             minWidth: { xs: 110, sm: 150, md: 200 },
                             px: 2.5,
                             py: 1,
@@ -132,36 +129,50 @@ export const Intro: React.FC = () => {
                             boxShadow: "10px 10px 5px 0 rgb(0 0 0 / 25%)",
                         }}
                     >
-                        {/* Two offset colored copies of the text give the glitch effect. */}
-                        <Typography
-                            key={title}
-                            component="span"
-                            data-text={title}
-                            sx={{
-                                position: "relative",
-                                display: "inline-block",
-                                color: "white",
-                                fontSize: { xs: 14, sm: 18, md: 24 },
-                                letterSpacing: { xs: 1, sm: 2, md: 3 },
-                                "&::before, &::after": {
-                                    content: "attr(data-text)",
-                                    position: "absolute",
-                                    top: 0,
-                                    left: 0,
-                                    width: "100%",
-                                    opacity: 0.7,
-                                    animation: `${glitchClip} 2.5s step-end infinite`,
-                                },
-                                "&::before": { color: "#e0287d", transform: "translate(3px, 1px)" },
-                                "&::after": {
-                                    color: "#1bc7fb",
-                                    transform: "translate(-3px, -1px)",
-                                    animationDuration: "3.1s",
-                                },
-                            }}
-                        >
-                            {title}
-                        </Typography>
+                        {/* All words share one grid cell: the card sizes to the longest one and
+                            words crossfade instead of snapping. */}
+                        {titles.map((word, i) => {
+                            const active = i === index;
+                            return (
+                                <Typography
+                                    key={word}
+                                    component="span"
+                                    data-text={word}
+                                    aria-hidden={!active}
+                                    sx={{
+                                        gridArea: "1 / 1",
+                                        position: "relative",
+                                        textAlign: "center",
+                                        color: "white",
+                                        fontSize: { xs: 14, sm: 18, md: 24 },
+                                        letterSpacing: { xs: 1, sm: 2, md: 3 },
+                                        opacity: active ? 1 : 0,
+                                        transform: active ? "translateY(0)" : "translateY(10px)",
+                                        filter: active ? "blur(0)" : "blur(4px)",
+                                        transition:
+                                            "opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease",
+                                        // Two offset colored copies of the text give the glitch effect.
+                                        "&::before, &::after": {
+                                            content: "attr(data-text)",
+                                            position: "absolute",
+                                            top: 0,
+                                            left: 0,
+                                            width: "100%",
+                                            opacity: 0.7,
+                                            animation: `${glitchClip} 2.5s step-end infinite`,
+                                        },
+                                        "&::before": { color: "#e0287d", transform: "translate(3px, 1px)" },
+                                        "&::after": {
+                                            color: "#1bc7fb",
+                                            transform: "translate(-3px, -1px)",
+                                            animationDuration: "3.1s",
+                                        },
+                                    }}
+                                >
+                                    {word}
+                                </Typography>
+                            );
+                        })}
                     </Box>
                 </Stack>
             </Typography>
