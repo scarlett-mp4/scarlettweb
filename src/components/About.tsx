@@ -75,14 +75,9 @@ export const About: React.FC = () => {
         >
             {/* Keep content above the glass highlight overlays. */}
             <Box sx={{ position: "relative", zIndex: 1, p: { xs: 3, sm: 5 } }}>
-                <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-                    <Typography aria-hidden="true" component="span" sx={{ fontSize: 28 }}>
-                        ✏
-                    </Typography>
-                    <Typography variant="h2" component="h2">
-                        About
-                    </Typography>
-                </Stack>
+                <Typography variant="h2" component="h2">
+                    About
+                </Typography>
 
                 <Divider sx={{ my: 2.5, borderBottomWidth: 2, borderRadius: 50 }} />
 
@@ -110,9 +105,21 @@ export const About: React.FC = () => {
                         <Chip
                             key={skill}
                             label={skill}
-                            variant="outlined"
-                            color="primary"
-                            sx={{ fontWeight: 600, fontSize: 15, height: 34 }}
+                            sx={{
+                                height: 36,
+                                px: 0.5,
+                                borderRadius: 2,
+                                fontSize: 15,
+                                fontWeight: 600,
+                                color: "#ecdcf8",
+                                bgcolor: "rgba(167, 122, 205, 0.16)",
+                                border: "1px solid rgba(190, 140, 255, 0.28)",
+                                transition: "background-color 0.2s, transform 0.2s",
+                                "&:hover": {
+                                    bgcolor: "rgba(167, 122, 205, 0.3)",
+                                    transform: "translateY(-2px)",
+                                },
+                            }}
                         />
                     ))}
                 </Stack>
