@@ -77,7 +77,7 @@ export const MouseGlow: React.FC = () => {
                 opacity: 0,
                 // Low intensity with a long, gradual falloff so there's no visible edge.
                 background:
-                    "radial-gradient(circle closest-side, rgba(190, 120, 255, 0.11), rgba(160, 90, 240, 0.06) 35%, rgba(120, 60, 220, 0.025) 65%, transparent)",
+                    "radial-gradient(circle closest-side, rgba(190, 120, 255, 0.08), rgba(160, 90, 240, 0.042) 35%, rgba(120, 60, 220, 0.018) 65%, transparent)",
                 mixBlendMode: "screen",
                 transition: "opacity 0.8s ease",
                 willChange: "transform",
