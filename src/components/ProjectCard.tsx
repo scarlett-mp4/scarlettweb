@@ -19,10 +19,14 @@ const languageIcons: Record<Language, CarbonIconType> = {
     C: C,
 };
 
-/** Slow drift of the card gradient. */
+/**
+ * Slow drift of the card gradient. It slides a wide layer with transform
+ * instead of animating background-position, so the browser never repaints the
+ * card. Repainting made cards pop in on mobile after being scrolled off screen.
+ */
 const gradientFlow = keyframes`
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(-66.6667%, 0, 0); }
 `;
 
 /** Film-grain texture generated with an SVG filter, so no image files are needed. */
@@ -32,9 +36,8 @@ const NOISE =
 /** Tag variant that reads on top of a colorful background. */
 const onColorTag = {
     color: "white",
-    bgcolor: "rgba(255, 255, 255, 0.14)",
+    bgcolor: "rgba(255, 255, 255, 0.16)",
     border: "1px solid rgba(255, 255, 255, 0.28)",
-    backdropFilter: "blur(4px)",
 };
 
 type Props = {
@@ -138,21 +141,12 @@ export const ProjectCard: React.FC<Props> = ({ project, index }) => {
                 color: "white",
                 border: "1px solid rgba(255, 255, 255, 0.18)",
                 boxShadow: "0 10px 28px rgba(0, 0, 0, 0.45)",
-                // Animated project gradient. The first color repeats so the loop is seamless.
-                backgroundImage: `linear-gradient(120deg, ${c1}, ${c2}, ${c3}, ${c1})`,
-                backgroundSize: "300% 300%",
+                backgroundColor: c1,
+                overflow: "hidden",
+                isolation: "isolate",
                 opacity: 0,
-                animation: `${riseIn} 0.5s ${delay}s ease-out both, ${gradientFlow} 18s ${delay}s ease-in-out infinite`,
+                animation: `${riseIn} 0.5s ${delay}s ease-out both`,
                 transition: "transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease",
-                // Darkening layer for readability.
-                "&::before": {
-                    content: '""',
-                    position: "absolute",
-                    inset: 0,
-                    pointerEvents: "none",
-                    background:
-                        "linear-gradient(180deg, rgba(10, 0, 20, 0.15) 0%, rgba(10, 0, 20, 0.45) 100%)",
-                },
                 // Grain texture.
                 "&::after": {
                     content: '""',
@@ -174,6 +168,23 @@ export const ProjectCard: React.FC<Props> = ({ project, index }) => {
                 }),
             }}
         >
+            {/* Animated project gradient, 3x the card width so it can slide. The first
+                color repeats so the loop is seamless. The darkening gradient on top is
+                vertical, so sliding it sideways doesn't change how it looks. */}
+            <Box
+                aria-hidden="true"
+                sx={{
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    width: "300%",
+                    height: "100%",
+                    pointerEvents: "none",
+                    backgroundImage: `linear-gradient(180deg, rgba(10, 0, 20, 0.15) 0%, rgba(10, 0, 20, 0.45) 100%), linear-gradient(120deg, ${c1}, ${c2}, ${c3}, ${c1})`,
+                    willChange: "transform",
+                    animation: `${gradientFlow} 18s ${delay}s ease-in-out infinite`,
+                }}
+            />
             {linked ? (
                 <CardActionArea href={project.href!} target="_blank" rel="noreferrer" sx={contentSx}>
                     {content}
