@@ -8,7 +8,7 @@ import { keyframes } from "@mui/material/styles";
 import { PAGE_DELAY_S, riseIn } from "../animations";
 import sparkle from "../assets/svgs/sparkle.svg";
 
-const titles = ["student🎓", "developer💻", "leader💡", "creator🎨"];
+const titles = ["developer💻", "leader💡", "creator🎨"];
 const ROTATE_MS = 5000;
 
 /*
@@ -151,6 +151,7 @@ export const Intro: React.FC = () => {
                             minWidth: em(200),
                             px: em(20),
                             py: em(8),
+                            ml:1,
                             borderRadius: em(16),
                             // Purple glass, matching the navbar and chips.
                             backgroundImage:
