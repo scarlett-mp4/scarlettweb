@@ -11,7 +11,7 @@ import { PAGE_DELAY_S, riseIn } from "../animations";
 export const ProjectsHeader: React.FC = () => (
     <Box
         component="header"
-        sx={{ opacity: 0, animation: `${riseIn} 0.5s ${PAGE_DELAY_S}s ease-out both` }}
+        sx={{ animation: `${riseIn} 0.5s ${PAGE_DELAY_S}s ease-out backwards` }}
     >
         <Stack
             direction={{ xs: "column", sm: "row" }}

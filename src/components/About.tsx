@@ -44,8 +44,7 @@ export const About: React.FC = () => {
             sx={{
                 width: "100%",
                 maxWidth: 820,
-                opacity: 0,
-                animation: `${riseIn} 0.5s ${PAGE_DELAY_S + 0.2}s ease-out both`,
+                animation: `${riseIn} 0.5s ${PAGE_DELAY_S + 0.2}s ease-out backwards`,
             }}
         >
             {/* Keep content above the glass highlight overlays. */}

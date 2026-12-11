@@ -141,8 +141,7 @@ export const ProjectCard: React.FC<Props> = ({ project, index }) => {
                 // Animated project gradient. The first color repeats so the loop is seamless.
                 backgroundImage: `linear-gradient(120deg, ${c1}, ${c2}, ${c3}, ${c1})`,
                 backgroundSize: "300% 300%",
-                opacity: 0,
-                animation: `${riseIn} 0.5s ${delay}s ease-out both, ${gradientFlow} 18s ${delay}s ease-in-out infinite`,
+                animation: `${riseIn} 0.5s ${delay}s ease-out backwards, ${gradientFlow} 18s ${delay}s ease-in-out infinite`,
                 transition: "transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease",
                 // Darkening layer for readability.
                 "&::before": {

@@ -61,8 +61,7 @@ const line = (delay: number, ml: number, alignItems = "baseline") => ({
     ml: em(ml),
     my: em(5),
     gap: em(10),
-    opacity: 0,
-    animation: `${riseIn} 0.5s ${PAGE_DELAY_S + delay}s ease-out both`,
+    animation: `${riseIn} 0.5s ${PAGE_DELAY_S + delay}s ease-out backwards`,
 });
 
 export const Intro: React.FC = () => {
