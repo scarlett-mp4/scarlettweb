@@ -103,7 +103,7 @@ export const Navbar: React.FC = () => {
 
                 <Stack
                     direction="row"
-                    spacing={{ xs: 1, sm: 0.5 }}
+                    spacing={{ xs: 1.5, sm: 2.5 }}
                     sx={{ justifySelf: { xs: "end", sm: "center" } }}
                 >
                     {links.map(({ href, label: text, icon }) => {
