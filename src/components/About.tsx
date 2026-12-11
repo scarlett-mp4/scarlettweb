@@ -2,14 +2,15 @@
 
 import NextLink from "next/link";
 import Box from "@mui/material/Box";
-import Chip from "@mui/material/Chip";
-import Divider from "@mui/material/Divider";
 import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { User } from "@carbon/icons-react";
 import { PAGE_DELAY_S, riseIn } from "../animations";
+import { bodyText as body } from "../typography";
 import { Glass } from "./Glass";
+import { SectionHeader } from "./SectionHeader";
+import { Tag } from "./Tag";
 
 const skills = [
     "JavaScript",
@@ -35,12 +36,6 @@ const Bold: React.FC<React.PropsWithChildren> = ({ children }) => (
     </Typography>
 );
 
-const body = {
-    fontSize: { xs: 16, sm: 18 },
-    lineHeight: 1.75,
-    color: "rgba(251, 239, 244, 0.88)",
-};
-
 export const About: React.FC = () => {
     return (
         <Glass
@@ -55,16 +50,7 @@ export const About: React.FC = () => {
         >
             {/* Keep content above the glass highlight overlays. */}
             <Box sx={{ position: "relative", zIndex: 1, p: { xs: 3, sm: 5 } }}>
-                <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-                    <Box aria-hidden="true" sx={{ display: "flex", color: "primary.main" }}>
-                        <Box component={User} size={28} sx={{ width: { xs: 22, sm: 28 }, height: "auto" }} />
-                    </Box>
-                    <Typography variant="h2" component="h2" sx={{ fontSize: { xs: 24, sm: 32 } }}>
-                        About
-                    </Typography>
-                </Stack>
-
-                <Divider sx={{ my: 2.5, borderBottomWidth: 2, borderRadius: 50 }} />
+                <SectionHeader icon={User} title="About" />
 
                 <Typography sx={body}>
                     👋 Hi, I&apos;m <Bold>Scarlett</Bold>, a developer from{" "}
@@ -105,19 +91,10 @@ export const About: React.FC = () => {
                     sx={{ mt: 2, flexWrap: "wrap" }}
                 >
                     {skills.map((skill) => (
-                        <Chip
+                        <Tag
                             key={skill}
                             label={skill}
                             sx={{
-                                height: 36,
-                                px: 0.5,
-                                borderRadius: 2,
-                                fontSize: 15,
-                                fontWeight: 600,
-                                color: "#ecdcf8",
-                                bgcolor: "rgba(167, 122, 205, 0.16)",
-                                border: "1px solid rgba(190, 140, 255, 0.28)",
-                                transition: "background-color 0.2s, transform 0.2s",
                                 "&:hover": {
                                     bgcolor: "rgba(167, 122, 205, 0.3)",
                                     transform: "translateY(-2px)",

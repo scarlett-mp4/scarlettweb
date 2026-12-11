@@ -1,20 +1,22 @@
 "use client";
 
-import Avatar from "@mui/material/Avatar";
-import Card from "@mui/material/Card";
+import Box from "@mui/material/Box";
 import CardActionArea from "@mui/material/CardActionArea";
-import CardContent from "@mui/material/CardContent";
-import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { keyframes } from "@mui/material/styles";
+import { ArrowUpRight, Calendar, Chip, Java, LogoReact } from "@carbon/icons-react";
+import type { CarbonIconType } from "@carbon/icons-react";
 import { PAGE_DELAY_S, riseIn } from "../animations";
-import type { Project } from "../data/projects";
+import type { Language, Project } from "../data/projects";
+import { bodyText } from "../typography";
+import { Glass } from "./Glass";
+import { Tag } from "./Tag";
 
-const gradientFlow = keyframes`
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-`;
+const languageIcons: Record<Language, CarbonIconType> = {
+    React: LogoReact,
+    Java: Java,
+    "MIPS Assembly": Chip,
+};
 
 type Props = {
     project: Project;
@@ -24,82 +26,103 @@ type Props = {
 
 export const ProjectCard: React.FC<Props> = ({ project, index }) => {
     const [c1, c2, c3] = project.colors;
-    const delay = PAGE_DELAY_S + 0.1 + index * 0.05;
+    const LanguageIcon = languageIcons[project.language];
+    const external = { target: "_blank", rel: "noreferrer" };
 
     return (
-        <Card
+        <Glass
             elevation={0}
             sx={{
-                position: "relative",
-                width: "100%",
-                border: "1px solid rgb(255 255 255 / 35%)",
-                backgroundImage: `linear-gradient(270deg, ${c1}, ${c2}, ${c3})`,
-                backgroundSize: "400% 400%",
-                boxShadow: "10px 10px 5px 0 rgb(0 0 0 / 75%)",
-                color: "white",
+                display: "flex",
                 opacity: 0,
-                animation: `${riseIn} 0.5s ${delay}s ease-out both, ${gradientFlow} 15s ${delay}s ease infinite`,
-                transition: "transform 0.3s ease",
-                "&:hover": { transform: "translate3d(-5px, -5px, 0)" },
-                // Noise texture over the gradient.
-                "&::after": {
-                    content: '""',
-                    position: "absolute",
-                    inset: 0,
-                    backgroundImage: `url("${project.noise.src}")`,
-                    backgroundSize: "cover",
-                    opacity: 0.4,
-                    pointerEvents: "none",
+                animation: `${riseIn} 0.5s ${PAGE_DELAY_S + 0.1 + index * 0.06}s ease-out both`,
+                transition: "transform 0.25s ease, border-color 0.25s ease",
+                "&:hover": {
+                    transform: "translateY(-4px)",
+                    borderColor: "rgba(190, 140, 255, 0.4)",
                 },
+                "&:hover .arrow": { transform: "translate(3px, -3px)", color: "text.primary" },
             }}
         >
             <CardActionArea
                 href={project.href}
-                target="_blank"
-                rel="noreferrer"
-                sx={{ position: "relative", zIndex: 1, minHeight: { xs: 130, sm: 155 } }}
+                {...external}
+                sx={{
+                    position: "relative",
+                    zIndex: 1,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "stretch",
+                    justifyContent: "flex-start",
+                    height: "100%",
+                    p: { xs: 3, sm: 4 },
+                    pt: { xs: 3.5, sm: 4.5 },
+                    // Project accent: a thin bar on top and a soft glow in the corner.
+                    "&::before": {
+                        content: '""',
+                        position: "absolute",
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        height: 4,
+                        backgroundImage: `linear-gradient(90deg, ${c1}, ${c2}, ${c3})`,
+                    },
+                    "&::after": {
+                        content: '""',
+                        position: "absolute",
+                        inset: 0,
+                        pointerEvents: "none",
+                        background: `radial-gradient(400px 160px at 100% 0%, ${c3}33, transparent 70%)`,
+                    },
+                }}
             >
-                <CardContent sx={{ filter: "drop-shadow(0 0 5px rgb(0 0 0 / 50%))" }}>
+                <Stack
+                    direction="row"
+                    sx={{ justifyContent: "space-between", alignItems: "center", gap: 2 }}
+                >
+                    <Tag icon={<LanguageIcon size={16} />} label={project.language} />
                     <Stack
                         direction="row"
-                        sx={{
-                            justifyContent: "space-between",
-                            alignItems: "center",
-                            fontSize: { xs: 12, sm: 18 },
-                        }}
+                        spacing={0.75}
+                        sx={{ alignItems: "center", color: "text.secondary", fontSize: 14 }}
                     >
-                        <Chip
-                            avatar={
-                                <Avatar
-                                    variant="square"
-                                    src={project.icon.src}
-                                    alt=""
-                                    sx={{ bgcolor: "transparent" }}
-                                />
-                            }
-                            label={project.language}
-                            sx={{
-                                color: "white",
-                                bgcolor: "transparent",
-                                fontSize: { xs: 12, sm: 20 },
-                            }}
-                        />
+                        <Calendar size={16} aria-hidden="true" />
                         <Typography component="span" sx={{ fontSize: "inherit" }}>
                             {project.date}
                         </Typography>
                     </Stack>
+                </Stack>
+
+                <Stack
+                    direction="row"
+                    sx={{ mt: 2.5, mb: 1, justifyContent: "space-between", alignItems: "flex-start", gap: 2 }}
+                >
                     <Typography
                         variant="h3"
-                        component="h3"
-                        sx={{ mt: 1, fontSize: { xs: 16, md: 24, lg: 28 } }}
+                        component="h2"
+                        sx={{ fontSize: { xs: 20, sm: 24 }, fontWeight: 700, lineHeight: 1.3 }}
                     >
                         {project.title}
                     </Typography>
-                    <Typography sx={{ mt: 0.5, fontSize: { xs: 12, md: 16, lg: 20 }, fontWeight: 500 }}>
-                        {project.description}
-                    </Typography>
-                </CardContent>
+                    <Box
+                        className="arrow"
+                        aria-hidden="true"
+                        sx={{
+                            display: "flex",
+                            flexShrink: 0,
+                            mt: 0.5,
+                            color: "text.secondary",
+                            transition: "transform 0.25s ease, color 0.25s ease",
+                        }}
+                    >
+                        <ArrowUpRight size={20} />
+                    </Box>
+                </Stack>
+
+                <Typography sx={{ ...bodyText, fontSize: { xs: 15, sm: 17 } }}>
+                    {project.description}
+                </Typography>
             </CardActionArea>
-        </Card>
+        </Glass>
     );
 };
