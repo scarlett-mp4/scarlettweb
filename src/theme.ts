@@ -37,7 +37,7 @@ export const theme = createTheme({
     },
     shape: { borderRadius: 10 },
     typography: {
-        fontFamily: "var(--font-inter), Inter, sans-serif",
+        fontFamily: 'var(--font-sans), "DM Sans", sans-serif',
         h1: { fontSize: "1.375rem", fontWeight: 500 },
         h2: { fontSize: "2rem", fontWeight: 500 },
         h3: { fontSize: "1.75rem", fontWeight: 700 },
