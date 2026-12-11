@@ -18,6 +18,7 @@ Then open http://localhost:3000.
 ## Other commands
 
 - `yarn build` builds the static site into `out/`
+- `yarn preview` serves `out/` at http://localhost:3000 so you can check the build
 - `yarn lint` runs ESLint
 
 ## Where things live
