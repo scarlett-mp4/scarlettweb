@@ -2,7 +2,8 @@
 
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { keyframes } from "@mui/material/styles";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -18,8 +19,7 @@ const links = [
     { href: "/projects", label: "Projects", icon: <Folder size={20} /> },
 ];
 
-// Underline under the current page's link.
-const underline = (active: boolean) => ({
+const navButton = {
     position: "relative",
     borderRadius: 1,
     // Icon-only on narrow screens: no label gap, so the icon (and underline) stay centered.
@@ -30,19 +30,37 @@ const underline = (active: boolean) => ({
         mr: { xs: 0, sm: 1 },
         ml: { xs: 0, sm: -0.5 },
     },
-    "&::after": {
-        content: '""',
-        position: "absolute",
-        left: { xs: 6, sm: 2 },
-        right: { xs: 6, sm: 2 },
-        bottom: 0,
-        height: 3,
-        borderRadius: 100,
-        bgcolor: "primary.main",
-        transform: active ? "scaleX(1)" : "scaleX(0)",
-        transition: "transform 0.3s ease-in-out",
-    },
-});
+} as const;
+
+const grow = keyframes`
+    from { transform: scaleX(0); }
+`;
+
+/**
+ * Underline under the current page's link. It's a real element that only exists on
+ * the active tab, instead of a CSS ::after that transitions in and out: iPhone Safari
+ * often skipped repainting that, leaving no underline. Its normal style is fully
+ * visible; the grow animation is decoration and can't leave it hidden.
+ */
+const Underline: React.FC = () => (
+    <Box
+        component="span"
+        aria-hidden="true"
+        sx={{
+            position: "absolute",
+            left: { xs: 6, sm: 2 },
+            right: { xs: 6, sm: 2 },
+            bottom: 0,
+            height: 3,
+            borderRadius: 100,
+            bgcolor: "primary.main",
+            animation: `${grow} 0.3s ease-out`,
+        }}
+    />
+);
+
+const isActive = (href: string, path: string) =>
+    href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
 
 // Show only the icon on narrow screens; the label stays in aria-label.
 const label = { display: { xs: "none", sm: "inline" } };
@@ -61,7 +79,24 @@ export const Navbar: React.FC = () => {
         setLastPath(pathname);
         setTapped(null);
     }
-    const current = tapped && tapped.from === pathname ? tapped.href : pathname;
+    // Safety check against the browser's real URL, read one frame after each
+    // navigation (once Next has updated the address bar), and whenever Safari
+    // restores the page from its back/forward cache. If it disagrees with the
+    // router, the URL wins, so being on /projects always shows its underline.
+    const [url, setUrl] = useState<{ path: string; for: string } | null>(null);
+    useEffect(() => {
+        const sync = () => setUrl({ path: window.location.pathname, for: pathname });
+        const frame = requestAnimationFrame(sync);
+        window.addEventListener("pageshow", sync);
+        window.addEventListener("popstate", sync);
+        return () => {
+            cancelAnimationFrame(frame);
+            window.removeEventListener("pageshow", sync);
+            window.removeEventListener("popstate", sync);
+        };
+    }, [pathname]);
+    const settled = url && url.for === pathname ? url.path : pathname;
+    const current = tapped && tapped.from === pathname ? tapped.href : settled;
 
     return (
         <Glass
@@ -109,8 +144,7 @@ export const Navbar: React.FC = () => {
                     sx={{ justifySelf: { xs: "end", sm: "center" } }}
                 >
                     {links.map(({ href, label: text, icon }) => {
-                        const active =
-                            href === "/" ? current === "/" : current.startsWith(href);
+                        const active = isActive(href, current);
                         return (
                             <Button
                                 key={href}
@@ -120,11 +154,12 @@ export const Navbar: React.FC = () => {
                                 aria-label={text}
                                 aria-current={active ? "page" : undefined}
                                 startIcon={icon}
-                                sx={underline(active)}
+                                sx={navButton}
                             >
                                 <Box component="span" sx={label}>
                                     {text}
                                 </Box>
+                                {active && <Underline />}
                             </Button>
                         );
                     })}
@@ -132,7 +167,7 @@ export const Navbar: React.FC = () => {
                         href={`mailto:${EMAIL}`}
                         aria-label="Contact"
                         startIcon={<Email size={20} />}
-                        sx={underline(false)}
+                        sx={navButton}
                     >
                         <Box component="span" sx={label}>
                             Contact
