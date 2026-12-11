@@ -60,7 +60,7 @@ export const Intro: React.FC = () => {
     }, []);
 
     return (
-        <Box component="section" sx={{ position: "relative", display: "flex", p: { xs: 2, sm: 3 } }}>
+        <Box component="section" sx={{ position: "relative", display: "flex", p: 3 }}>
             {sparkles.map(({ size, anim, invert, ...pos }, i) => (
                 <Box
                     key={i}
@@ -112,7 +112,7 @@ export const Intro: React.FC = () => {
                     component="span"
                     direction="row"
                     spacing={1.25}
-                    sx={line(0.4, { xs: 4, sm: 20, md: "300px" }, "center")}
+                    sx={line(0.4, { xs: 10, sm: 20, md: "300px" }, "center")}
                 >
                     <Typography component="span" sx={generic}>
                         I&apos;m a
@@ -122,10 +122,10 @@ export const Intro: React.FC = () => {
                         sx={{
                             display: "grid",
                             placeItems: "center",
-                            minWidth: { xs: 160, sm: 170, md: 200 },
-                            px: { xs: 3, md: 2.5 },
-                            py: { xs: 1.5, md: 1 },
-                            borderRadius: { xs: 3, md: 4 },
+                            minWidth: { xs: 110, sm: 150, md: 200 },
+                            px: 2.5,
+                            py: 1,
+                            borderRadius: { xs: 2, md: 4 },
                             backgroundImage: "linear-gradient(-45deg, #474747, rgb(107 107 107))",
                             boxShadow: "10px 10px 5px 0 rgb(0 0 0 / 25%)",
                         }}
@@ -145,7 +145,7 @@ export const Intro: React.FC = () => {
                                         position: "relative",
                                         textAlign: "center",
                                         color: "white",
-                                        fontSize: { xs: 20, sm: 22, md: 24 },
+                                        fontSize: { xs: 14, sm: 18, md: 24 },
                                         letterSpacing: { xs: 1, sm: 2, md: 3 },
                                         opacity: active ? 1 : 0,
                                         transform: active ? "translateY(0)" : "translateY(10px)",
