@@ -10,6 +10,7 @@ import { MouseGlow } from "../components/MouseGlow";
 import { Navbar } from "../components/Navbar";
 import { PageFade } from "../components/PageFade";
 import { theme } from "../theme";
+import { baseOpenGraph, baseTwitter, site } from "../site";
 
 const dmSans = DM_Sans({
     subsets: ["latin"],
@@ -18,7 +19,27 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-    title: "Scarlett Kadan | Home",
+    metadataBase: new URL(site.url),
+    title: {
+        // The home page uses the default; child pages fill in the template.
+        default: `${site.name} | Home`,
+        template: `${site.name} | %s`,
+    },
+    description: site.description,
+    applicationName: site.name,
+    authors: [{ name: site.name, url: site.url }],
+    alternates: { canonical: "/" },
+    openGraph: {
+        ...baseOpenGraph,
+        url: "/",
+        title: site.name,
+        description: site.description,
+    },
+    twitter: {
+        ...baseTwitter,
+        title: site.name,
+        description: site.description,
+    },
 };
 
 export default function RootLayout({

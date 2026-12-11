@@ -5,9 +5,17 @@ import Stack from "@mui/material/Stack";
 import { ProjectCard } from "../../components/ProjectCard";
 import { ProjectsHeader } from "../../components/ProjectsHeader";
 import { projects } from "../../data/projects";
+import { baseOpenGraph, baseTwitter } from "../../site";
+
+const description =
+    "Projects by Scarlett Kadan, from a C compiler and MIPS assembly to React web apps and work with Belden.";
 
 export const metadata: Metadata = {
-    title: "Scarlett Kadan | Projects",
+    title: "Projects",
+    description,
+    alternates: { canonical: "/projects" },
+    openGraph: { ...baseOpenGraph, url: "/projects", title: "Projects | Scarlett Kadan", description },
+    twitter: { ...baseTwitter, title: "Projects | Scarlett Kadan", description },
 };
 
 export default function ProjectsPage() {
