@@ -1,15 +1,15 @@
 "use client";
 
 import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import { keyframes } from "@mui/material/styles";
 import { ArrowUpRight, C, Calendar, Chip, Java, Locked, LogoReact } from "@carbon/icons-react";
 import type { CarbonIconType } from "@carbon/icons-react";
 import { PAGE_DELAY_S, riseIn } from "../animations";
 import type { Language, Project } from "../data/projects";
-import { bodyText } from "../typography";
-import { Glass } from "./Glass";
 import { Tag } from "./Tag";
 
 const languageIcons: Record<Language, CarbonIconType> = {
@@ -17,6 +17,24 @@ const languageIcons: Record<Language, CarbonIconType> = {
     Java: Java,
     "MIPS Assembly": Chip,
     C: C,
+};
+
+/** Slow drift of the card gradient. */
+const gradientFlow = keyframes`
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+`;
+
+/** Film-grain texture generated with an SVG filter, so no image files are needed. */
+const NOISE =
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
+
+/** Tag variant that reads on top of a colorful background. */
+const onColorTag = {
+    color: "white",
+    bgcolor: "rgba(255, 255, 255, 0.14)",
+    border: "1px solid rgba(255, 255, 255, 0.28)",
+    backdropFilter: "blur(4px)",
 };
 
 type Props = {
@@ -29,11 +47,12 @@ export const ProjectCard: React.FC<Props> = ({ project, index }) => {
     const [c1, c2, c3] = project.colors;
     const linked = Boolean(project.href);
     const LanguageIcon = project.language ? languageIcons[project.language] : undefined;
+    const delay = PAGE_DELAY_S + 0.1 + index * 0.06;
 
     const tag = project.confidential ? (
-        <Tag icon={<Locked size={16} />} label="Confidential" />
+        <Tag icon={<Locked size={16} />} label="Confidential" sx={onColorTag} />
     ) : LanguageIcon ? (
-        <Tag icon={<LanguageIcon size={16} />} label={project.language} />
+        <Tag icon={<LanguageIcon size={16} />} label={project.language} sx={onColorTag} />
     ) : null;
 
     const contentSx = {
@@ -46,24 +65,8 @@ export const ProjectCard: React.FC<Props> = ({ project, index }) => {
         height: "100%",
         width: "100%",
         p: { xs: 3, sm: 4 },
-        pt: { xs: 3.5, sm: 4.5 },
-        // Project accent: a thin bar on top and a soft glow in the corner.
-        "&::before": {
-            content: '""',
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 4,
-            backgroundImage: `linear-gradient(90deg, ${c1}, ${c2}, ${c3})`,
-        },
-        "&::after": {
-            content: '""',
-            position: "absolute",
-            inset: 0,
-            pointerEvents: "none",
-            background: `radial-gradient(400px 160px at 100% 0%, ${c3}33, transparent 70%)`,
-        },
+        // Keep text crisp against the moving colors.
+        textShadow: "0 1px 8px rgb(0 0 0 / 35%)",
     } as const;
 
     const content = (
@@ -76,7 +79,7 @@ export const ProjectCard: React.FC<Props> = ({ project, index }) => {
                 <Stack
                     direction="row"
                     spacing={0.75}
-                    sx={{ alignItems: "center", color: "text.secondary", fontSize: 14 }}
+                    sx={{ alignItems: "center", color: "rgba(255, 255, 255, 0.85)", fontSize: 14 }}
                 >
                     <Calendar size={16} aria-hidden="true" />
                     <Typography component="span" sx={{ fontSize: "inherit" }}>
@@ -104,7 +107,7 @@ export const ProjectCard: React.FC<Props> = ({ project, index }) => {
                             display: "flex",
                             flexShrink: 0,
                             mt: 0.5,
-                            color: "text.secondary",
+                            color: "rgba(255, 255, 255, 0.8)",
                             transition: "transform 0.25s ease, color 0.25s ease",
                         }}
                     >
@@ -113,27 +116,61 @@ export const ProjectCard: React.FC<Props> = ({ project, index }) => {
                 )}
             </Stack>
 
-            <Typography sx={{ ...bodyText, fontSize: { xs: 15, sm: 17 } }}>
+            <Typography
+                sx={{
+                    fontSize: { xs: 15, sm: 17 },
+                    lineHeight: 1.7,
+                    color: "rgba(255, 255, 255, 0.92)",
+                }}
+            >
                 {project.description}
             </Typography>
         </>
     );
 
     return (
-        <Glass
+        <Card
             elevation={0}
             sx={{
+                position: "relative",
                 display: "flex",
+                borderRadius: "22px",
+                color: "white",
+                border: "1px solid rgba(255, 255, 255, 0.18)",
+                boxShadow: "0 10px 28px rgba(0, 0, 0, 0.45)",
+                // Animated project gradient. The first color repeats so the loop is seamless.
+                backgroundImage: `linear-gradient(120deg, ${c1}, ${c2}, ${c3}, ${c1})`,
+                backgroundSize: "300% 300%",
                 opacity: 0,
-                animation: `${riseIn} 0.5s ${PAGE_DELAY_S + 0.1 + index * 0.06}s ease-out both`,
-                transition: "transform 0.25s ease, border-color 0.25s ease",
+                animation: `${riseIn} 0.5s ${delay}s ease-out both, ${gradientFlow} 18s ${delay}s ease-in-out infinite`,
+                transition: "transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease",
+                // Darkening layer for readability.
+                "&::before": {
+                    content: '""',
+                    position: "absolute",
+                    inset: 0,
+                    pointerEvents: "none",
+                    background:
+                        "linear-gradient(180deg, rgba(10, 0, 20, 0.15) 0%, rgba(10, 0, 20, 0.45) 100%)",
+                },
+                // Grain texture.
+                "&::after": {
+                    content: '""',
+                    position: "absolute",
+                    inset: 0,
+                    pointerEvents: "none",
+                    backgroundImage: NOISE,
+                    opacity: 0.35,
+                    mixBlendMode: "overlay",
+                },
                 // Only clickable cards react to hover.
                 ...(linked && {
                     "&:hover": {
                         transform: "translateY(-4px)",
-                        borderColor: "rgba(190, 140, 255, 0.4)",
+                        borderColor: "rgba(255, 255, 255, 0.35)",
+                        boxShadow: "0 16px 36px rgba(0, 0, 0, 0.55)",
                     },
-                    "&:hover .arrow": { transform: "translate(3px, -3px)", color: "text.primary" },
+                    "&:hover .arrow": { transform: "translate(3px, -3px)", color: "white" },
                 }),
             }}
         >
@@ -144,6 +181,6 @@ export const ProjectCard: React.FC<Props> = ({ project, index }) => {
             ) : (
                 <Box sx={contentSx}>{content}</Box>
             )}
-        </Glass>
+        </Card>
     );
 };
