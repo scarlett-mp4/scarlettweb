@@ -13,14 +13,19 @@ const ROTATE_MS = 5000;
 
 /*
  * The intro is designed at its desktop size and scales as one piece.
- * Everything inside is sized in `em` relative to one base font size (BASE_PX
+ * Everything inside is sized in `em` relative to one base font size (DESIGN_BASE_PX
  * on desktop). That base shrinks with the container width, so the staircase
  * spacing, card and text keep the same proportions on every screen.
  */
-const BASE_PX = 42;
-const DESIGN_WIDTH_PX = 720;
-/** Convert a desktop pixel value into em relative to the base size. */
-const em = (px: number) => `${px / BASE_PX}em`;
+/** Overall size of the intro. Raise or lower this to scale everything together. */
+const SCALE = 1.2;
+const DESIGN_BASE_PX = 42;
+const DESIGN_WIDTH = 720;
+const MAX_WIDTH_PX = DESIGN_WIDTH * SCALE;
+/** Convert a design pixel value into em relative to the base size. */
+const em = (px: number) => `${px / DESIGN_BASE_PX}em`;
+/** A design pixel value, scaled, that shrinks with the container on narrow screens. */
+const fluid = (px: number) => `min(${px * SCALE}px, ${(px / DESIGN_WIDTH) * 100}cqw)`;
 
 const glitchClip = keyframes`
     0% { clip-path: inset(10% 0 60% 0); }
@@ -76,8 +81,10 @@ export const Intro: React.FC = () => {
             component="section"
             sx={{
                 position: "relative",
-                width: "100%",
-                maxWidth: DESIGN_WIDTH_PX,
+                // On phones, use the full screen width instead of the page padding.
+                width: { xs: "100vw", sm: "100%" },
+                maxWidth: MAX_WIDTH_PX,
+                flexShrink: 0,
                 // Makes `cqw` units below resolve against this box's width.
                 containerType: "inline-size",
             }}
@@ -92,7 +99,7 @@ export const Intro: React.FC = () => {
                     sx={{
                         ...pos,
                         position: "absolute",
-                        width: `min(${size}px, ${(size / DESIGN_WIDTH_PX) * 100}cqw)`,
+                        width: fluid(size),
                         pointerEvents: "none",
                         filter: invert ? "invert(1) brightness(2)" : undefined,
                         animation: `${anim} 10s ease-in-out infinite`,
@@ -105,11 +112,11 @@ export const Intro: React.FC = () => {
                 variant="inherit"
                 sx={{
                     // Base size: desktop size, shrinking with the container.
-                    fontSize: `min(${BASE_PX}px, ${(BASE_PX / DESIGN_WIDTH_PX) * 100}cqw)`,
+                    fontSize: fluid(DESIGN_BASE_PX),
                     fontWeight: 500,
                     lineHeight: 1.25,
                     m: 0,
-                    p: `min(24px, ${(24 / DESIGN_WIDTH_PX) * 100}cqw)`,
+                    p: fluid(24),
                     filter: "drop-shadow(0 0 10px rgb(0 0 0 / 26%))",
                 }}
             >
