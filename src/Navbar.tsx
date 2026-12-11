@@ -5,11 +5,9 @@ import {
     IconButton,
     Toolbar,
     Typography,
-    useTheme,
 } from "@mui/material";
 
 export const Navbar: React.FC = () => {
-    const theme = useTheme();
 
     return (
         <Box
