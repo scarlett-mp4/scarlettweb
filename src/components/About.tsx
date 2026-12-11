@@ -1,48 +1,27 @@
 "use client";
 
+import NextLink from "next/link";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
 import Divider from "@mui/material/Divider";
+import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { User } from "@carbon/icons-react";
 import { PAGE_DELAY_S, riseIn } from "../animations";
 import { Glass } from "./Glass";
 
-const BIRTHDAY = new Date("2004-05-17");
-
 const skills = [
-    "Javascript",
-    "HTML + CSS",
+    "JavaScript",
     "React",
     "Java",
     "Python",
-    "C#",
-    "MySQL",
+    "C/C++",
+    "Docker",
+    "SQL",
+    "Proxmox",
+    "Linux",
 ];
-
-const ones = [
-    "", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
-    "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
-    "seventeen", "eighteen", "nineteen",
-];
-const tens = ["", "", "twenty", "thirty", "forty", "fifty"];
-
-function ageInWords(birthday: Date, today = new Date()): string {
-    let age = today.getFullYear() - birthday.getFullYear();
-    const beforeBirthday =
-        today.getMonth() < birthday.getMonth() ||
-        (today.getMonth() === birthday.getMonth() &&
-            today.getDate() < birthday.getDate());
-    if (beforeBirthday) age--;
-
-    if (age >= 60) return `${age}-year-old`;
-    const words =
-        age < 20
-            ? ones[age]
-            : tens[Math.floor(age / 10)] + (age % 10 ? `-${ones[age % 10]}` : "");
-    return `${words}-year-old`;
-}
 
 // Emphasis inside body text. `variant="inherit"` keeps the same font size,
 // line height and family as the surrounding paragraph; only the weight changes.
@@ -88,17 +67,35 @@ export const About: React.FC = () => {
                 <Divider sx={{ my: 2.5, borderBottomWidth: 2, borderRadius: 50 }} />
 
                 <Typography sx={body}>
-                    Hello, my name is <Bold>Scarlett</Bold>. I&apos;m a{" "}
-                    {/* Depends on the current date, so the client value wins over the prerendered one. */}
-                    <span suppressHydrationWarning>{ageInWords(BIRTHDAY)}</span>{" "}
-                    developer from <Bold>New York State</Bold>. I&apos;m currently in my
-                    fourth year of college, working towards earning a Bachelor&apos;s
-                    Degree in <Bold>Computer Science</Bold>.
+                    👋 Hi, I&apos;m <Bold>Scarlett</Bold>, a developer from{" "}
+                    <Bold>New York State</Bold>, now based in <Bold>Chicago</Bold> as a{" "}
+                    <Bold>Senior Engineer</Bold> for the Solution Development team at{" "}
+                    <Bold>Belden Inc.</Bold> I joined Belden as a Software PLM intern and
+                    came on board full-time after graduating with my{" "}
+                    <Bold>B.S. in Computer Science</Bold> from the University at Buffalo
+                    in 2026.
+                </Typography>
+
+                <Typography sx={{ ...body, mt: 2.5 }}>
+                    ➡️ I got my start in tech through hands-on projects: serving on the
+                    executive board of <Bold>Illinois Tech Robotics</Bold>, leading UI/UX
+                    on the <Bold>Belden Jukebox Project</Bold>, and building my personal
+                    site from scratch in React. That project-first mindset still drives
+                    how I work. I like shipping real things people can use. See more on
+                    my{" "}
+                    <Link
+                        component={NextLink}
+                        href="/projects"
+                        underline="always"
+                        sx={{ fontWeight: 700, color: "text.primary" }}
+                    >
+                        projects page
+                    </Link>
+                    .
                 </Typography>
 
                 <Typography sx={{ ...body, mt: 3, fontWeight: 600, color: "text.primary" }}>
-                    Here are some of the languages and technologies I&apos;ve worked
-                    with:
+                    👩‍💻 Tech I work with:
                 </Typography>
 
                 <Stack
@@ -128,6 +125,12 @@ export const About: React.FC = () => {
                             }}
                         />
                     ))}
+                    <Typography
+                        component="span"
+                        sx={{ alignSelf: "center", ml: 0.5, color: "text.secondary", fontSize: 15 }}
+                    >
+                        and more…
+                    </Typography>
                 </Stack>
             </Box>
         </Glass>
