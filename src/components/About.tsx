@@ -7,7 +7,7 @@ import ListItem from "@mui/material/ListItem";
 import ListItemText from "@mui/material/ListItemText";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { riseIn } from "../animations";
+import { PAGE_DELAY_S, riseIn } from "../animations";
 
 const BIRTHDAY = new Date("2004-05-17");
 
@@ -58,7 +58,7 @@ export const About: React.FC = () => {
                 width: "100%",
                 maxWidth: 640,
                 opacity: 0,
-                animation: `${riseIn} 0.5s 0.2s ease-out both`,
+                animation: `${riseIn} 0.5s ${PAGE_DELAY_S + 0.2}s ease-out both`,
             }}
         >
             <Divider sx={{ borderBottomWidth: 4, borderRadius: 50 }} />

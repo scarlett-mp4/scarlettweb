@@ -6,6 +6,7 @@ import { ThemeProvider } from "@mui/material/styles";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { GridPattern } from "../components/GridPattern";
 import { Navbar } from "../components/Navbar";
+import { PageFade } from "../components/PageFade";
 import { theme } from "../theme";
 
 const inter = Inter({
@@ -27,6 +28,7 @@ export default function RootLayout({
                 <AppRouterCacheProvider>
                     <ThemeProvider theme={theme}>
                         <CssBaseline />
+                        <PageFade>
                         <Box
                             aria-hidden="true"
                             sx={{
@@ -65,6 +67,7 @@ export default function RootLayout({
                                 {children}
                             </Box>
                         </Box>
+                        </PageFade>
                     </ThemeProvider>
                 </AppRouterCacheProvider>
             </body>

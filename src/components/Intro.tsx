@@ -5,7 +5,7 @@ import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { keyframes } from "@mui/material/styles";
-import { riseIn } from "../animations";
+import { PAGE_DELAY_S, riseIn } from "../animations";
 import sparkle from "../assets/svgs/sparkle.svg";
 
 const titles = ["student🎓", "developer💻", "leader💡", "creator🎨"];
@@ -45,7 +45,7 @@ const line = (delay: number, ml: object | number, alignItems = "baseline") => ({
     ml,
     my: 0.6,
     opacity: 0,
-    animation: `${riseIn} 0.5s ${delay}s ease-out both`,
+    animation: `${riseIn} 0.5s ${PAGE_DELAY_S + delay}s ease-out both`,
 });
 
 export const Intro: React.FC = () => {

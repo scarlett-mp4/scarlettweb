@@ -8,7 +8,7 @@ import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { keyframes } from "@mui/material/styles";
-import { riseIn } from "../animations";
+import { PAGE_DELAY_S, riseIn } from "../animations";
 import type { Project } from "../data/projects";
 
 const gradientFlow = keyframes`
@@ -24,7 +24,7 @@ type Props = {
 
 export const ProjectCard: React.FC<Props> = ({ project, index }) => {
     const [c1, c2, c3] = project.colors;
-    const delay = 0.1 + index * 0.05;
+    const delay = PAGE_DELAY_S + 0.1 + index * 0.05;
 
     return (
         <Card
