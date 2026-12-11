@@ -59,6 +59,9 @@ export const theme = createTheme({
                     minHeight: "100vh",
                     overflowX: "hidden",
                 },
+                // Quick repeated taps (like switching tabs) are treated as taps instead
+                // of a double-tap zoom, which was swallowing the second tap on phones.
+                "a, button": { touchAction: "manipulation" },
                 "body::before": {
                     content: '""',
                     position: "fixed",
