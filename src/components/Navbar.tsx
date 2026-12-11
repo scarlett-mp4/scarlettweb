@@ -33,11 +33,18 @@ const socials = [
 const underline = (active: boolean) => ({
     position: "relative",
     borderRadius: 1,
+    // Icon-only on narrow screens: no label gap, so the icon (and underline) stay centered.
+    minWidth: { xs: 0, sm: 64 },
+    px: { xs: 1.5, sm: 1 },
+    "& .MuiButton-startIcon": {
+        mr: { xs: 0, sm: 1 },
+        ml: { xs: 0, sm: -0.5 },
+    },
     "&::after": {
         content: '""',
         position: "absolute",
-        left: 10,
-        right: 10,
+        left: 8,
+        right: 8,
         bottom: 0,
         height: 3,
         borderRadius: 100,
@@ -72,6 +79,7 @@ export const Navbar: React.FC = () => {
                         mr: 1,
                         bgcolor: "primary.main",
                         color: "text.primary",
+                        textDecoration: "none",
                         borderRadius: 3.5,
                         fontSize: 22,
                         fontWeight: 600,
@@ -80,7 +88,11 @@ export const Navbar: React.FC = () => {
                     sk
                 </Avatar>
 
-                <Stack direction="row" spacing={0.5} sx={{ flexGrow: 1 }}>
+                <Stack
+                    direction="row"
+                    spacing={0.5}
+                    sx={{ flexGrow: 1, justifyContent: { xs: "flex-end", sm: "flex-start" } }}
+                >
                     {links.map(({ href, label: text, icon }) => {
                         const active =
                             href === "/" ? pathname === "/" : pathname.startsWith(href);
