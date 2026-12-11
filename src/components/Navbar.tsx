@@ -44,8 +44,8 @@ const underline = (active: boolean) => ({
     "&::after": {
         content: '""',
         position: "absolute",
-        left: { xs: 12, sm: 8 },
-        right: { xs: 12, sm: 8 },
+        left: { xs: 6, sm: 2 },
+        right: { xs: 6, sm: 2 },
         bottom: 0,
         height: 3,
         borderRadius: 100,
