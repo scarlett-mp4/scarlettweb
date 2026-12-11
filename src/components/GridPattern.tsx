@@ -104,7 +104,10 @@ export const GridPattern: React.FC<GridPatternProps> = ({
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
       const cols = Math.ceil(width / boxSize);
-      const visibleRows = Math.ceil(height / boxSize);
+      // On phones the viewport height changes as the address bar hides and shows.
+      // Sizing by the full screen height keeps the row count, and so the random
+      // filled squares, from reshuffling while you scroll.
+      const visibleRows = Math.ceil(Math.max(height, window.screen.height) / boxSize);
       // Extra rows above and below the viewport, so the grid is still there
       // when mobile browsers bounce or stretch past the top/bottom of the page.
       const bleedRows = Math.ceil(visibleRows / 2);
@@ -236,7 +239,9 @@ export const GridPattern: React.FC<GridPatternProps> = ({
         height: "100%",
         display: "flex",
         justifyContent: "center",
-        alignItems: "center",
+        // Pinned to the top (with the bleed rows above it) so the grid doesn't
+        // shift when the bottom of the viewport moves with the address bar.
+        alignItems: "flex-start",
         overflow: "visible",
       }}
     >
@@ -245,6 +250,7 @@ export const GridPattern: React.FC<GridPatternProps> = ({
           overflow: "visible",
           width: grid.boxwidth,
           height: grid.boxheight,
+          mt: `${-grid.bleedRows * boxSize}px`,
           flexShrink: 0,
         }}
       >
