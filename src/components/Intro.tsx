@@ -8,7 +8,7 @@ import { keyframes } from "@mui/material/styles";
 import { PAGE_DELAY_S, riseIn } from "../animations";
 import sparkle from "../assets/svgs/sparkle.svg";
 
-const titles = ["developer💻", "leader💡", "creator🎨"];
+const titles = ["engineer🛠️", "developer💻", "leader💡", "creator🎨"];
 const ROTATE_MS = 5000;
 
 /*
