@@ -5,6 +5,7 @@ import Chip from "@mui/material/Chip";
 import Divider from "@mui/material/Divider";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import { User } from "@carbon/icons-react";
 import { PAGE_DELAY_S, riseIn } from "../animations";
 import { Glass } from "./Glass";
 
@@ -75,9 +76,14 @@ export const About: React.FC = () => {
         >
             {/* Keep content above the glass highlight overlays. */}
             <Box sx={{ position: "relative", zIndex: 1, p: { xs: 3, sm: 5 } }}>
-                <Typography variant="h2" component="h2">
-                    About
-                </Typography>
+                <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+                    <Box aria-hidden="true" sx={{ display: "flex", color: "primary.main" }}>
+                        <User size={28} />
+                    </Box>
+                    <Typography variant="h2" component="h2">
+                        About
+                    </Typography>
+                </Stack>
 
                 <Divider sx={{ my: 2.5, borderBottomWidth: 2, borderRadius: 50 }} />
 
