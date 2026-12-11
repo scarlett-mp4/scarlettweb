@@ -31,10 +31,11 @@ const twinkleB = keyframes`
 `;
 
 const sparkles = [
-    { top: "8%", left: "-2%", size: 36, anim: twinkleA },
-    { top: "30%", left: "-10%", size: 24, anim: twinkleB, invert: true },
-    { bottom: "8%", right: "-2%", size: 36, anim: twinkleA },
-    { bottom: "30%", right: "-10%", size: 24, anim: twinkleB, invert: true },
+    // Left pair sits low, right pair sits high, like the original design.
+    { bottom: "-2%", left: "2%", size: 36, anim: twinkleA },
+    { bottom: "12%", left: "-6%", size: 24, anim: twinkleB, invert: true },
+    { top: "-2%", right: "2%", size: 36, anim: twinkleA },
+    { top: "12%", right: "-6%", size: 24, anim: twinkleB, invert: true },
 ];
 
 const generic = { fontSize: { xs: 18, sm: 24, md: 42 }, color: "white" };
