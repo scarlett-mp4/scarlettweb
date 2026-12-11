@@ -85,6 +85,7 @@ export const GridPattern: React.FC<GridPatternProps> = ({
   const [grid, setGrid] = React.useState({
     cols: 0,
     rows: 0,
+    bleedRows: 0,
     boxwidth: 0,
     boxheight: 0,
   });
@@ -103,11 +104,15 @@ export const GridPattern: React.FC<GridPatternProps> = ({
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
       const cols = Math.ceil(width / boxSize);
-      const rows = Math.ceil(height / boxSize);
+      const visibleRows = Math.ceil(height / boxSize);
+      // Extra rows above and below the viewport, so the grid is still there
+      // when mobile browsers bounce or stretch past the top/bottom of the page.
+      const bleedRows = Math.ceil(visibleRows / 2);
+      const rows = visibleRows + bleedRows * 2;
       const boxwidth = cols * boxSize;
       const boxheight = rows * boxSize;
 
-      setGrid({ cols, rows, boxwidth, boxheight });
+      setGrid({ cols, rows, bleedRows, boxwidth, boxheight });
     });
 
     observer.observe(el);
@@ -219,6 +224,10 @@ export const GridPattern: React.FC<GridPatternProps> = ({
 
   const uid = React.useId();
 
+  // Vertical fades live inside the bleed area, so the visible part of the
+  // grid stays solid and it only softens far past the page edges.
+  const bleedFrac = grid.rows > 0 ? grid.bleedRows / grid.rows : 0;
+
   return (
     <Box
       ref={ref}
@@ -270,8 +279,8 @@ export const GridPattern: React.FC<GridPatternProps> = ({
                 stopColor="#fff"
                 stopOpacity={fadeTop ? 0 : 1}
               />
-              <stop offset="22%" stopColor="#fff" stopOpacity="1" />
-              <stop offset="78%" stopColor="#fff" stopOpacity="1" />
+              <stop offset={bleedFrac} stopColor="#fff" stopOpacity="1" />
+              <stop offset={1 - bleedFrac} stopColor="#fff" stopOpacity="1" />
               <stop
                 offset="100%"
                 stopColor="#fff"
@@ -353,7 +362,7 @@ export const GridPattern: React.FC<GridPatternProps> = ({
                 <>
                   {renderStar(
                     boxSize * starPaddingSides,
-                    boxSize * starPaddingTop,
+                    boxSize * (grid.bleedRows + starPaddingTop),
                     boxSize * starLength,
                     boxSize * starGirth,
                     starColorLeft,
@@ -362,7 +371,7 @@ export const GridPattern: React.FC<GridPatternProps> = ({
 
                   {renderStar(
                     grid.boxwidth - boxSize * starPaddingSides,
-                    boxSize * starPaddingTop,
+                    boxSize * (grid.bleedRows + starPaddingTop),
                     boxSize * starLength,
                     boxSize * starGirth,
                     starColorRight,

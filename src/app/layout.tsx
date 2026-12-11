@@ -68,7 +68,9 @@ export default function RootLayout({
                             sx={{
                                 position: "fixed",
                                 inset: 0,
-                                overflow: "hidden",
+                                // Clip sideways only. The grid bleeds past the top
+                                // and bottom so it shows during mobile overscroll.
+                                overflowX: "clip",
                                 pointerEvents: "none",
                             }}
                         >
