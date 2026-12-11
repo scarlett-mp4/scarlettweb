@@ -75,10 +75,9 @@ export const MouseGlow: React.FC = () => {
                 borderRadius: "50%",
                 pointerEvents: "none",
                 opacity: 0,
-                // Low intensity with a long, gradual falloff so there's no visible edge.
+                // A small brighter core marks the cursor; a wide, faint halo spreads out from it.
                 background:
-                    "radial-gradient(circle closest-side, rgba(190, 120, 255, 0.11), rgba(160, 90, 240, 0.06) 35%, rgba(120, 60, 220, 0.025) 65%, transparent)",
-                mixBlendMode: "screen",
+                    "radial-gradient(circle closest-side, rgba(200, 130, 255, 0.13) 0%, rgba(180, 110, 250, 0.07) 12%, rgba(150, 85, 235, 0.035) 35%, rgba(120, 60, 220, 0.012) 65%, transparent)",
                 transition: "opacity 0.8s ease",
                 willChange: "transform",
             }}
