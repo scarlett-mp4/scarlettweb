@@ -158,6 +158,7 @@ export const Intro: React.FC = () => {
                                 "linear-gradient(135deg, rgba(167, 122, 205, 0.38), rgba(105, 112, 205, 0.22))",
                             border: "1px solid rgba(190, 140, 255, 0.35)",
                             backdropFilter: "blur(6px) saturate(140%)",
+                            "@media (hover: none)": { backdropFilter: "none" },
                             boxShadow: `0 ${em(10)} ${em(28)} rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12)`,
                         }}
                     >

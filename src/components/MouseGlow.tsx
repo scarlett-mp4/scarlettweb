@@ -81,6 +81,10 @@ export const MouseGlow: React.FC = () => {
                 mixBlendMode: "screen",
                 transition: "opacity 0.8s ease",
                 willChange: "transform",
+                // Removed entirely on touch screens. Even invisible, a blended layer
+                // fixed over the page makes mobile browsers repaint while scrolling.
+                display: "none",
+                "@media (hover: hover) and (pointer: fine)": { display: "block" },
             }}
         />
     );
