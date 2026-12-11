@@ -1,12 +1,19 @@
+import Container from "@mui/material/Container";
+import Stack from "@mui/material/Stack";
 import { About } from "../components/About";
 import { Intro } from "../components/Intro";
-import styles from "./home.module.css";
 
 export default function HomePage() {
     return (
-        <div className={styles.home}>
-            <Intro />
-            <About />
-        </div>
+        <Container maxWidth="xl">
+            <Stack
+                direction={{ xs: "column", xl: "row" }}
+                spacing={4}
+                sx={{ alignItems: "center", justifyContent: "space-between" }}
+            >
+                <Intro />
+                <About />
+            </Stack>
+        </Container>
     );
 }

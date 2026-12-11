@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Box from "@mui/material/Box";
+import CssBaseline from "@mui/material/CssBaseline";
+import { ThemeProvider } from "@mui/material/styles";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { GridPattern } from "../components/GridPattern";
 import { Navbar } from "../components/Navbar";
-import "./globals.css";
+import { theme } from "../theme";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -20,13 +24,49 @@ export default function RootLayout({
     return (
         <html lang="en" className={inter.variable}>
             <body>
-                <div className="bg-grid" aria-hidden="true">
-                    <GridPattern />
-                </div>
-                <div className="shell">
-                    <Navbar />
-                    <main>{children}</main>
-                </div>
+                <AppRouterCacheProvider>
+                    <ThemeProvider theme={theme}>
+                        <CssBaseline />
+                        <Box
+                            aria-hidden="true"
+                            sx={{
+                                position: "fixed",
+                                inset: 0,
+                                overflow: "hidden",
+                                pointerEvents: "none",
+                            }}
+                        >
+                            <GridPattern />
+                        </Box>
+                        <Box
+                            sx={{
+                                position: "relative",
+                                zIndex: 1,
+                                minHeight: "100vh",
+                                display: "flex",
+                                flexDirection: "column",
+                                alignItems: "center",
+                                gap: 4,
+                                px: 2,
+                                pt: 3,
+                                pb: 8,
+                            }}
+                        >
+                            <Navbar />
+                            <Box
+                                component="main"
+                                sx={{
+                                    width: "100%",
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    alignItems: "center",
+                                }}
+                            >
+                                {children}
+                            </Box>
+                        </Box>
+                    </ThemeProvider>
+                </AppRouterCacheProvider>
             </body>
         </html>
     );

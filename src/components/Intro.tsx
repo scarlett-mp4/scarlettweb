@@ -1,12 +1,51 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
+import Box from "@mui/material/Box";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import { keyframes } from "@mui/material/styles";
+import { riseIn } from "../animations";
 import sparkle from "../assets/svgs/sparkle.svg";
-import styles from "./Intro.module.css";
 
 const titles = ["student🎓", "developer💻", "leader💡", "creator🎨"];
 const ROTATE_MS = 5000;
+
+const glitchClip = keyframes`
+    0% { clip-path: inset(10% 0 60% 0); }
+    10% { clip-path: inset(0 0 100% 0); }
+    30% { clip-path: inset(55% 0 15% 0); }
+    45% { clip-path: inset(0 0 100% 0); }
+    70% { clip-path: inset(30% 0 40% 0); }
+    85% { clip-path: inset(0 0 100% 0); }
+`;
+
+const twinkleA = keyframes`
+    0%, 100% { opacity: 1; transform: rotate(10deg); }
+    50% { opacity: 0.05; transform: rotate(30deg) translate(10px, 10px); }
+`;
+
+const twinkleB = keyframes`
+    0%, 100% { opacity: 0.05; transform: rotate(10deg); }
+    50% { opacity: 1; transform: rotate(-10deg) translate(-10px, -10px); }
+`;
+
+const sparkles = [
+    { top: "8%", left: "-2%", size: 36, anim: twinkleA },
+    { top: "30%", left: "-10%", size: 24, anim: twinkleB, invert: true },
+    { bottom: "8%", right: "-2%", size: 36, anim: twinkleA },
+    { bottom: "30%", right: "-10%", size: 24, anim: twinkleB, invert: true },
+];
+
+const generic = { fontSize: { xs: 18, sm: 24, md: 42 }, color: "white" };
+
+const line = (delay: number, ml: object | number, alignItems = "baseline") => ({
+    alignItems,
+    ml,
+    my: 0.6,
+    opacity: 0,
+    animation: `${riseIn} 0.5s ${delay}s ease-out both`,
+});
 
 export const Intro: React.FC = () => {
     const [index, setIndex] = useState(0);
@@ -22,34 +61,110 @@ export const Intro: React.FC = () => {
     const title = titles[index];
 
     return (
-        <section className={styles.spark}>
-            {[1, 2, 3, 4].map((n) => (
-                <Image
-                    key={n}
-                    src={sparkle}
+        <Box component="section" sx={{ position: "relative", display: "flex", p: 3 }}>
+            {sparkles.map(({ size, anim, invert, ...pos }, i) => (
+                <Box
+                    key={i}
+                    component="img"
+                    src={sparkle.src}
                     alt=""
                     aria-hidden="true"
-                    className={`${styles.sparkle} ${styles[`sparkle${n}`]}`}
+                    sx={{
+                        ...pos,
+                        position: "absolute",
+                        width: { xs: size / 1.8, sm: size },
+                        pointerEvents: "none",
+                        filter: invert ? "invert(1) brightness(2)" : undefined,
+                        animation: `${anim} 10s ease-in-out infinite`,
+                    }}
                 />
             ))}
 
-            <h1 className={styles.intro}>
-                <span className={`${styles.line} ${styles.l1}`}>
-                    <span className={styles.generic}>👋 Hello, my name</span>
-                </span>
-                <span className={`${styles.line} ${styles.l2}`}>
-                    <span className={styles.generic}>is</span>
-                    <span className={styles.name}>Scarlett Kadan</span>
-                </span>
-                <span className={`${styles.line} ${styles.l3}`}>
-                    <span className={styles.generic}>I&apos;m a</span>
-                    <span className={styles.typing}>
-                        <span key={title} className={styles.glitch} data-text={title}>
+            <Typography
+                component="h1"
+                variant="inherit"
+                sx={{ filter: "drop-shadow(0 0 10px rgb(0 0 0 / 26%))" }}
+            >
+                <Stack component="span" direction="row" spacing={1.25} sx={line(0, 0)}>
+                    <Typography component="span" sx={generic}>
+                        👋 Hello, my name
+                    </Typography>
+                </Stack>
+
+                <Stack
+                    component="span"
+                    direction="row"
+                    spacing={1.25}
+                    sx={line(0.2, { xs: 5, sm: 10, md: "150px" })}
+                >
+                    <Typography component="span" sx={generic}>
+                        is
+                    </Typography>
+                    <Typography
+                        component="span"
+                        variant="gradient"
+                        sx={{ fontSize: { xs: 30, sm: 36, md: 56 }, fontWeight: 700 }}
+                    >
+                        Scarlett Kadan
+                    </Typography>
+                </Stack>
+
+                <Stack
+                    component="span"
+                    direction="row"
+                    spacing={1.25}
+                    sx={line(0.4, { xs: 10, sm: 20, md: "300px" }, "center")}
+                >
+                    <Typography component="span" sx={generic}>
+                        I&apos;m a
+                    </Typography>
+                    <Box
+                        component="span"
+                        sx={{
+                            display: "flex",
+                            justifyContent: "center",
+                            alignItems: "center",
+                            minWidth: { xs: 110, sm: 150, md: 200 },
+                            px: 2.5,
+                            py: 1,
+                            borderRadius: { xs: 2, md: 4 },
+                            backgroundImage: "linear-gradient(-45deg, #474747, rgb(107 107 107))",
+                            boxShadow: "10px 10px 5px 0 rgb(0 0 0 / 25%)",
+                        }}
+                    >
+                        {/* Two offset colored copies of the text give the glitch effect. */}
+                        <Typography
+                            key={title}
+                            component="span"
+                            data-text={title}
+                            sx={{
+                                position: "relative",
+                                display: "inline-block",
+                                color: "white",
+                                fontSize: { xs: 14, sm: 18, md: 24 },
+                                letterSpacing: { xs: 1, sm: 2, md: 3 },
+                                "&::before, &::after": {
+                                    content: "attr(data-text)",
+                                    position: "absolute",
+                                    top: 0,
+                                    left: 0,
+                                    width: "100%",
+                                    opacity: 0.7,
+                                    animation: `${glitchClip} 2.5s step-end infinite`,
+                                },
+                                "&::before": { color: "#e0287d", transform: "translate(3px, 1px)" },
+                                "&::after": {
+                                    color: "#1bc7fb",
+                                    transform: "translate(-3px, -1px)",
+                                    animationDuration: "3.1s",
+                                },
+                            }}
+                        >
                             {title}
-                        </span>
-                    </span>
-                </span>
-            </h1>
-        </section>
+                        </Typography>
+                    </Box>
+                </Stack>
+            </Typography>
+        </Box>
     );
 };

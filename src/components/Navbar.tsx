@@ -1,80 +1,133 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
+import NextLink from "next/link";
 import { usePathname } from "next/navigation";
-import homeIcon from "../assets/svgs/home.svg";
-import projectsIcon from "../assets/svgs/projects.svg";
-import contactIcon from "../assets/svgs/contact.svg";
-import githubIcon from "../assets/svgs/github.svg";
-import linkedinIcon from "../assets/svgs/linkedin.svg";
-import styles from "./Navbar.module.css";
+import Avatar from "@mui/material/Avatar";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import IconButton from "@mui/material/IconButton";
+import Stack from "@mui/material/Stack";
+import Toolbar from "@mui/material/Toolbar";
+import { Email, Folder, Home, LogoGithub, LogoLinkedin } from "@carbon/icons-react";
+import { Glass } from "./Glass";
 
 const links = [
-    { href: "/", label: "Home", icon: homeIcon },
-    { href: "/projects", label: "Projects", icon: projectsIcon },
+    { href: "/", label: "Home", icon: <Home size={20} /> },
+    { href: "/projects", label: "Projects", icon: <Folder size={20} /> },
 ];
 
 const socials = [
     {
         href: "https://github.com/Skarless",
         label: "GitHub",
-        icon: githubIcon,
+        icon: <LogoGithub size={18} />,
     },
     {
         href: "https://www.linkedin.com/in/scarlett-kadan-705aa8294/",
         label: "LinkedIn",
-        icon: linkedinIcon,
+        icon: <LogoLinkedin size={18} />,
     },
 ];
+
+// Underline under the current page's link.
+const underline = (active: boolean) => ({
+    position: "relative",
+    borderRadius: 1,
+    "&::after": {
+        content: '""',
+        position: "absolute",
+        left: 10,
+        right: 10,
+        bottom: 0,
+        height: 3,
+        borderRadius: 100,
+        bgcolor: "primary.main",
+        transform: active ? "scaleX(1)" : "scaleX(0)",
+        transition: "transform 0.3s ease-in-out",
+    },
+});
+
+// Show only the icon on narrow screens; the label stays in aria-label.
+const label = { display: { xs: "none", sm: "inline" } };
 
 export const Navbar: React.FC = () => {
     const pathname = usePathname();
 
     return (
-        <nav className={`glass ${styles.nav}`} aria-label="Main">
-            <Link href="/" className={styles.logo} aria-label="Home">
-                sk
-            </Link>
-            <ul className={styles.links}>
-                {links.map(({ href, label, icon }) => {
-                    const active =
-                        href === "/" ? pathname === "/" : pathname.startsWith(href);
-                    return (
-                        <li key={href}>
-                            <Link
+        <Glass
+            component="nav"
+            aria-label="Main"
+            elevation={0}
+            sx={{ width: "100%", maxWidth: 1000, zIndex: 10 }}
+        >
+            <Toolbar sx={{ minHeight: 70, gap: 1, position: "relative", zIndex: 1 }}>
+                <Avatar
+                    component={NextLink}
+                    href="/"
+                    aria-label="Home"
+                    variant="rounded"
+                    sx={{
+                        width: 44,
+                        height: 44,
+                        mr: 1,
+                        bgcolor: "primary.main",
+                        color: "text.primary",
+                        borderRadius: 3.5,
+                        fontSize: 22,
+                        fontWeight: 600,
+                    }}
+                >
+                    sk
+                </Avatar>
+
+                <Stack direction="row" spacing={0.5} sx={{ flexGrow: 1 }}>
+                    {links.map(({ href, label: text, icon }) => {
+                        const active =
+                            href === "/" ? pathname === "/" : pathname.startsWith(href);
+                        return (
+                            <Button
+                                key={href}
+                                component={NextLink}
                                 href={href}
-                                className={styles.link}
+                                aria-label={text}
                                 aria-current={active ? "page" : undefined}
-                                data-active={active}
+                                startIcon={icon}
+                                sx={underline(active)}
                             >
-                                <Image src={icon} alt="" width={22} height={22} />
-                                <span>{label}</span>
-                            </Link>
-                        </li>
-                    );
-                })}
-                <li>
-                    <a href="mailto:contact@kadan.live" className={styles.link}>
-                        <Image src={contactIcon} alt="" width={22} height={22} />
-                        <span>Contact</span>
-                    </a>
-                </li>
-            </ul>
-            <div className={styles.socials}>
-                {socials.map(({ href, label, icon }) => (
-                    <a
-                        key={href}
-                        href={href}
-                        className={styles.social}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={label}
+                                <Box component="span" sx={label}>
+                                    {text}
+                                </Box>
+                            </Button>
+                        );
+                    })}
+                    <Button
+                        href="mailto:contact@kadan.live"
+                        aria-label="Contact"
+                        startIcon={<Email size={20} />}
+                        sx={underline(false)}
                     >
-                        <Image src={icon} alt="" width={16} height={16} />
-                    </a>
-                ))}
-            </div>
-        </nav>
+                        <Box component="span" sx={label}>
+                            Contact
+                        </Box>
+                    </Button>
+                </Stack>
+
+                <Stack direction="row" spacing={1} sx={{ display: { xs: "none", md: "flex" } }}>
+                    {socials.map(({ href, label: text, icon }) => (
+                        <IconButton
+                            key={href}
+                            href={href}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={text}
+                            color="inherit"
+                            sx={{ outline: "2px solid", outlineColor: "text.primary" }}
+                        >
+                            {icon}
+                        </IconButton>
+                    ))}
+                </Stack>
+            </Toolbar>
+        </Glass>
     );
 };
