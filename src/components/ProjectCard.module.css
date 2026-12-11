@@ -1,0 +1,119 @@
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    min-height: 155px;
+    padding: 12px 14px 16px;
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: 10px;
+    background-image: linear-gradient(270deg, var(--c1), var(--c2), var(--c3));
+    background-size: 400% 400%;
+    box-shadow: 10px 10px 5px 0 rgb(0 0 0 / 75%);
+    color: white;
+    cursor: pointer;
+    opacity: 0;
+    animation:
+        rise-in 0.5s var(--delay) ease-out both,
+        gradient-flow 15s var(--delay) ease infinite;
+    transition: transform 0.3s ease;
+}
+
+/* Noise texture over the gradient */
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    background-image: var(--noise);
+    background-size: cover;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.card:hover {
+    transform: translate3d(-5px, -5px, 0);
+}
+
+.card > * {
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 0 5px rgb(0 0 0 / 50%));
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+}
+
+.language {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 20px;
+}
+
+.icon {
+    width: 25px;
+    height: auto;
+}
+
+.title {
+    margin: 4px 0 0;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.description {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+@keyframes gradient-flow {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@media (width <= 1400px) {
+    .title {
+        font-size: 24px;
+    }
+
+    .description {
+        font-size: 16px;
+    }
+}
+
+@media (width <= 470px) {
+    .card {
+        min-height: 130px;
+    }
+
+    .header,
+    .language {
+        font-size: 12px;
+    }
+
+    .icon {
+        width: 16px;
+    }
+
+    .title {
+        font-size: 16px;
+        margin-top: 0;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+}

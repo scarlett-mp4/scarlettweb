@@ -1,0 +1,115 @@
+.nav {
+    width: min(1000px, 100%);
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 20px;
+    z-index: 10;
+}
+
+.logo,
+.links,
+.socials {
+    position: relative;
+    z-index: 1;
+}
+
+.logo {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background-color: var(--accent);
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.links {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    font-size: 16px;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.link:hover {
+    opacity: 0.85;
+}
+
+/* Underline for the current page */
+.link::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 100px;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.3s ease-in-out;
+}
+
+.link[data-active="true"]::after {
+    transform: scaleX(1);
+}
+
+.socials {
+    display: flex;
+    gap: 10px;
+}
+
+.social {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100px;
+    outline: 2px solid var(--text);
+    transition: opacity 0.2s ease-in-out;
+}
+
+.social:hover {
+    opacity: 0.85;
+}
+
+@media (width <= 700px) {
+    .socials {
+        display: none;
+    }
+}
+
+@media (width <= 520px) {
+    .nav {
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    /* Icon-only links on small screens; keep the label for screen readers */
+    .link span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}

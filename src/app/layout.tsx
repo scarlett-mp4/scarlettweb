@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { GridPattern } from "../components/GridPattern";
+import { Navbar } from "../components/Navbar";
 import "./globals.css";
 
 const inter = Inter({
@@ -17,7 +19,15 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
     return (
         <html lang="en" className={inter.variable}>
-            <body>{children}</body>
+            <body>
+                <div className="bg-grid" aria-hidden="true">
+                    <GridPattern />
+                </div>
+                <div className="shell">
+                    <Navbar />
+                    <main>{children}</main>
+                </div>
+            </body>
         </html>
     );
 }
