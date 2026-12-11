@@ -18,7 +18,7 @@ const ROTATE_MS = 5000;
  * spacing, card and text keep the same proportions on every screen.
  */
 /** Overall size of the intro. Raise or lower this to scale everything together. */
-const SCALE = 1.2;
+const SCALE = 1.05;
 const DESIGN_BASE_PX = 42;
 const DESIGN_WIDTH = 720;
 const MAX_WIDTH_PX = DESIGN_WIDTH * SCALE;
