@@ -1,10 +1,9 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import "./index.css";
-import App from "./App.tsx";
-import { createTheme, ThemeProvider } from "@mui/material";
+"use client";
 
-const theme = createTheme({
+import { createTheme } from "@mui/material/styles";
+
+export const theme = createTheme({
+    cssVariables: true,
     palette: {
         primary: {
             main: "#000319",
@@ -22,7 +21,7 @@ const theme = createTheme({
         },
     },
     typography: {
-        fontFamily: "Inter",
+        fontFamily: "var(--font-inter), Inter, sans-serif",
     },
     components: {
         MuiTypography: {
@@ -35,11 +34,3 @@ const theme = createTheme({
         },
     },
 });
-
-createRoot(document.getElementById("root")!).render(
-    <StrictMode>
-        <ThemeProvider theme={theme}>
-            <App />
-        </ThemeProvider>
-    </StrictMode>
-);

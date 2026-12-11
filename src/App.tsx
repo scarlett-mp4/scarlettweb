@@ -1,3 +1,5 @@
+"use client";
+
 import { Box, Typography, useTheme } from "@mui/material";
 import { GridPattern } from "./GridPatternProps";
 import { Navbar } from "./Navbar";
