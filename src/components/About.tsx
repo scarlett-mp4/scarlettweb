@@ -56,11 +56,9 @@ const Bold: React.FC<React.PropsWithChildren> = ({ children }) => (
 );
 
 const body = {
-    fontSize: { xs: 16, sm: 19 },
-    lineHeight: 1.8,
-    fontWeight: 450,
-    letterSpacing: "0.01em",
-    color: "text.primary",
+    fontSize: { xs: 16, sm: 18 },
+    lineHeight: 1.75,
+    color: "rgba(251, 239, 244, 0.88)",
 };
 
 export const About: React.FC = () => {
@@ -71,9 +69,6 @@ export const About: React.FC = () => {
             sx={{
                 width: "100%",
                 maxWidth: 720,
-                // Darker than the default glass so body text has enough contrast.
-                background:
-                    "linear-gradient(180deg, rgba(38, 8, 58, 0.72) 0%, rgba(22, 4, 38, 0.68) 100%)",
                 opacity: 0,
                 animation: `${riseIn} 0.5s ${PAGE_DELAY_S + 0.2}s ease-out both`,
             }}
