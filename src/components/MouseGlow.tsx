@@ -5,7 +5,7 @@ import Box from "@mui/material/Box";
 
 const SIZE_PX = 1100;
 /** How quickly the glow catches up to the cursor each frame (0–1). Lower is softer. */
-const EASE = 0.08;
+const EASE = 0.25;
 
 /**
  * Soft purple light that drifts after the mouse behind the page content.

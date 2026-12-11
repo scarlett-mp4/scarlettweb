@@ -30,8 +30,9 @@ export default function RootLayout({
                 <AppRouterCacheProvider>
                     <ThemeProvider theme={theme}>
                         <CssBaseline />
-                        <PageFade>
+                        {/* Outside PageFade so its fixed position is always relative to the viewport. */}
                         <MouseGlow />
+                        <PageFade>
                         <Box
                             aria-hidden="true"
                             sx={{
